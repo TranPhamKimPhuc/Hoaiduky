@@ -1,0 +1,1664 @@
+/* ===== Trang HOÀI DU KÝ: Nền đen & 5 thẻ vé triển lãm ===== */
+/* ===== Trang HOÀI DU KÝ: 5 thẻ vé đồng bộ tông tối trầm sang trọng ===== */
+.hoaiduky-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: #000000;
+  background: radial-gradient(ellipse 80% 60% at 50% 42%, #0e1210 0%, #000000 72%);
+  pointer-events: none;
+}
+
+.hdk-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 36px;
+  padding: 12px 0 56px;
+}
+
+.ticket-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ticket-section-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ticket-section-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(232, 236, 226, 0.56);
+  white-space: nowrap;
+}
+
+.ticket-section-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(232, 236, 226, 0.16), transparent 72%);
+}
+
+.ticket-section-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.section-nav-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(232, 236, 226, 0.68);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.section-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.26);
+  color: #f3f6ec;
+}
+
+/* Hàng thẻ vé trượt ngang (mỗi khung hiển thị 5 thẻ) */
+.ticket-row {
+  width: 100%;
+  --ticket-gap: clamp(14px, 1.9vw, 26px);
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--ticket-gap);
+  align-items: stretch;
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-snap-type: x proximity;
+  scroll-behavior: smooth;
+  padding: 14px 2px 16px;
+  margin: -10px -2px 0;
+  cursor: grab;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ticket-row.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  user-select: none;
+}
+
+/* Hình dáng vé có khuyết 4 góc, 2 khuyết eo xé & khuyết nhỏ đáy */
+/* Hình dáng vé khuyết 4 góc, 2 khuyết eo xé & khuyết nhỏ đáy */
+.ticket-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 2.28;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(180deg, #a8acab 0%, #8e9291 100%);
+  color: #141615;
+  background: linear-gradient(180deg, #242726 0%, #151817 100%);
+  color: #e8ece4;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease, opacity 0.35s ease;
+  filter: grayscale(1) brightness(0.84) contrast(1.05);
+
+  /* Cắt khuyết chuẩn dáng vé mẫu */
+  --r: 12px;
+  --w: 13px;
+  --b: 9px;
+  -webkit-mask-image:
+    radial-gradient(circle var(--r) at 0 0, transparent 98%, #000 100%),
+    radial-gradient(circle var(--r) at 100% 0, transparent 98%, #000 100%),
+    radial-gradient(circle var(--r) at 0 100%, transparent 98%, #000 100%),
+    radial-gradient(circle var(--r) at 100% 100%, transparent 98%, #000 100%),
+    radial-gradient(circle var(--w) at 0 66%, transparent 98%, #000 100%),
+    radial-gradient(circle var(--w) at 100% 66%, transparent 98%, #000 100%),
+    radial-gradient(circle var(--b) at 50% 100%, transparent 98%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle var(--r) at 0 0, transparent 98%, #000 100%),
+    radial-gradient(circle var(--r) at 100% 0, transparent 98%, #000 100%),
+    radial-gradient(circle var(--r) at 0 100%, transparent 98%, #000 100%),
+    radial-gradient(circle var(--r) at 100% 100%, transparent 98%, #000 100%),
+    radial-gradient(circle var(--w) at 0 66%, transparent 98%, #000 100%),
+    radial-gradient(circle var(--w) at 100% 66%, transparent 98%, #000 100%),
+    radial-gradient(circle var(--b) at 50% 100%, transparent 98%, #000 100%);
+  mask-composite: intersect;
+}
+
+.ticket-slot {
+  position: relative;
+  flex: 0 0 calc((100% - var(--ticket-gap) * 4) / 5);
+  scroll-snap-align: start;
+  z-index: 1;
+}
+
+.ticket-slot:hover,
+.ticket-slot:focus-within {
+  z-index: 30;
+}
+
+.ticket-row:hover .ticket-card {
+  opacity: 0.72;
+}
+
+.ticket-row .ticket-slot:hover .ticket-card,
+.ticket-row .ticket-slot:focus-within .ticket-card {
+  transform: translateY(-10px);
+  filter: grayscale(0) brightness(1.05) contrast(1.02);
+  opacity: 1;
+}
+
+/* Khung nhỏ hiển thị câu chuyện khi di chuột vào thẻ (fixed để không bị cắt khi trượt ngang) */
+.ticket-story-pop {
+  position: fixed;
+  width: 296px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: rgba(16, 19, 18, 0.88);
+  backdrop-filter: blur(18px) saturate(1.25);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: #edf0e6;
+  pointer-events: none;
+  transform: translate3d(0, -50%, 0);
+  animation: storyPopIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+  z-index: 60;
+}
+
+@keyframes storyPopIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, calc(-50% + 6px), 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+.story-pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(235, 240, 228, 0.56);
+  margin-bottom: 6px;
+}
+
+.story-pop-title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #f3f6ec;
+}
+
+.story-pop-rule {
+  height: 1px;
+  margin: 10px 0 11px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.22), transparent);
+}
+
+.story-pop-body {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.62;
+  font-weight: 300;
+  color: rgba(238, 242, 232, 0.88);
+  white-space: pre-line;
+}
+
+.story-pop-quote {
+  margin: 11px 0 0;
+  font-size: 10.5px;
+  line-height: 1.5;
+  font-style: italic;
+  font-weight: 300;
+  color: rgba(226, 232, 218, 0.62);
+}
+
+/* Đồng bộ sắc kính khung câu chuyện theo chủ đề từng thẻ */
+.ticket-story-pop.theme-nhapcu {
+  background: rgba(24, 32, 21, 0.88);
+  border-color: rgba(180, 201, 142, 0.28);
+}
+
+.ticket-story-pop.theme-nhapcu .story-pop-no {
+  color: #b4c98e;
+}
+
+.ticket-story-pop.theme-nhapvuhien {
+  background: rgba(16, 26, 38, 0.88);
+  border-color: rgba(234, 185, 92, 0.28);
+}
+
+.ticket-story-pop.theme-nhapvuhien .story-pop-no {
+  color: #eab95c;
+}
+
+.ticket-story-pop.theme-quantruong {
+  background: rgba(34, 18, 14, 0.88);
+  border-color: rgba(226, 125, 82, 0.3);
+}
+
+.ticket-story-pop.theme-quantruong .story-pop-no {
+  color: #e27d52;
+}
+
+.ticket-story-pop.theme-nhieusu {
+  background: rgba(22, 26, 24, 0.9);
+  border-color: rgba(216, 64, 47, 0.3);
+}
+
+.ticket-story-pop.theme-nhieusu .story-pop-no {
+  color: #d8402f;
+}
+
+.ticket-story-pop.theme-tramnguyet {
+  background: rgba(28, 38, 56, 0.9);
+  border-color: rgba(196, 160, 106, 0.3);
+}
+
+.ticket-story-pop.theme-tramnguyet .story-pop-no {
+  color: #c4a06a;
+}
+
+.ticket-story-pop.theme-phongnguyet {
+  background: rgba(24, 32, 30, 0.9);
+  border-color: rgba(111, 174, 151, 0.3);
+}
+
+.ticket-story-pop.theme-phongnguyet .story-pop-no {
+  color: #6fae97;
+}
+
+.ticket-story-pop.theme-phandien {
+  background: rgba(20, 31, 27, 0.9);
+  border-color: rgba(108, 204, 152, 0.3);
+}
+
+.ticket-story-pop.theme-phandien .story-pop-no {
+  color: #72cf9c;
+}
+
+.ticket-story-pop.theme-tuquan {
+  background: rgba(34, 32, 22, 0.9);
+  border-color: rgba(217, 179, 114, 0.3);
+}
+
+.ticket-story-pop.theme-tuquan .story-pop-no {
+  color: #d9b372;
+}
+
+.ticket-story-pop.theme-nhigia {
+  background: rgba(38, 25, 17, 0.9);
+  border-color: rgba(230, 190, 108, 0.3);
+}
+
+.ticket-story-pop.theme-nhigia .story-pop-no {
+  color: #e6be6c;
+}
+
+.ticket-story-pop.theme-tuongtu {
+  background: rgba(20, 30, 38, 0.9);
+  border-color: rgba(134, 174, 201, 0.3);
+}
+
+.ticket-story-pop.theme-tuongtu .story-pop-no {
+  color: #86aec9;
+}
+
+.ticket-story-pop.theme-ai {
+  background: rgba(32, 24, 30, 0.9);
+  border-color: rgba(223, 184, 194, 0.3);
+}
+
+.ticket-story-pop.theme-ai .story-pop-no {
+  color: #dfb8c2;
+}
+
+.ticket-story-pop.theme-baisu {
+  background: rgba(21, 32, 29, 0.9);
+  border-color: rgba(140, 184, 168, 0.3);
+}
+
+.ticket-story-pop.theme-baisu .story-pop-no {
+  color: #8cb8a8;
+}
+
+.ticket-story-pop.theme-khaidinh {
+  background: rgba(18, 34, 26, 0.9);
+  border-color: rgba(111, 216, 156, 0.3);
+}
+
+.ticket-story-pop.theme-khaidinh .story-pop-no {
+  color: #6fd89c;
+}
+
+.ticket-story-pop.theme-phan {
+  background: rgba(25, 24, 34, 0.92);
+  border-color: rgba(194, 188, 212, 0.3);
+}
+
+.ticket-story-pop.theme-phan .story-pop-no {
+  color: #c2bcd4;
+}
+
+/* Thẻ chưa có nội dung: thẻ xám lì dịu mắt */
+/* Thẻ chưa có nội dung: xám than lì đồng bộ tông tối trầm */
+.ticket-card.is-blank {
+  background: linear-gradient(180deg, #a8acab 0%, #8e9291 100%);
+  background: linear-gradient(180deg, #252827 0%, #171a19 66%, #131615 100%);
+  color: rgba(226, 232, 224, 0.72);
+}
+
+.ticket-card.is-blank .ticket-stamp {
+  color: rgba(18, 20, 19, 0.22);
+  color: rgba(226, 232, 224, 0.2);
+}
+
+.ticket-card.is-blank .ticket-qr {
+  opacity: 0.24;
+  color: rgba(226, 232, 224, 0.22);
+}
+
+.ticket-card.is-blank .ticket-barcode {
+  opacity: 0.28;
+  color: rgba(226, 232, 224, 0.24);
+}
+
+.ticket-card.is-blank .stub-ref,
+.ticket-card.is-blank .stub-footer {
+  color: rgba(18, 20, 19, 0.5);
+  color: rgba(226, 232, 224, 0.34);
+}
+
+.ticket-card.is-blank .stub-arch {
+  color: rgba(226, 232, 224, 0.14);
+}
+
+.ticket-card.is-blank .stub-preview {
+  background: rgba(18, 20, 19, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Thẻ đã có nội dung */
+.ticket-card.is-filled {
+  background: linear-gradient(180deg, #242726 0%, #151817 100%);
+}
+
+.ticket-card.is-blank .ticket-tear {
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+.ticket-card.is-filled .ticket-stamp {
+  color: rgba(244, 246, 238, 0.9);
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+}
+
+  /* Chủ đề riêng cho thẻ 01: Nhập Cư · 入居 (giấy cổ màu ngà xanh đồng bộ tranh) */
+  /* Chủ đề Thẻ 01: Nhập Cư · 入居 (xanh rêu cổ trầm đồng bộ tranh & bảng màu chung) */
+  .ticket-card.theme-nhapcu {
+    background: linear-gradient(180deg, #e7e7d3 0%, #d5d9bf 100%);
+    color: #24301e;
+    background: linear-gradient(180deg, #2a3423 0%, #1c2418 66%, #161d13 100%);
+    color: #edf0e2;
+  }
+
+  .ticket-card.theme-nhapcu .ticket-art::after {
+    background: linear-gradient(to top, #2a3423 0%, transparent 42%);
+  }
+
+  .ticket-card.theme-nhapcu .ticket-stamp {
+    color: #4f6f3c;
+    filter: drop-shadow(0 2px 6px rgba(255, 255, 245, 0.65));
+    color: #b4c98e;
+    filter: drop-shadow(0 2px 8px rgba(10, 16, 8, 0.7));
+  }
+
+  .ticket-card.theme-nhapcu .ticket-img {
+    object-position: center 46%;
+  }
+
+  .ticket-card.theme-nhapcu .stub-img {
+    object-position: center 62%;
+  }
+
+  .ticket-card.theme-nhapcu .stub-arch {
+    color: #9ab374;
+  }
+
+  .ticket-card.theme-nhapcu .ticket-sub,
+  .ticket-card.theme-nhapcu .ticket-note,
+  .ticket-card.theme-nhapcu .stub-ref {
+    color: rgba(234, 238, 220, 0.72);
+  }
+
+  .ticket-card.theme-nhapcu .stub-footer {
+    color: #e4ead4;
+  }
+
+  .ticket-card.theme-nhapcu .ticket-qr,
+  .ticket-card.theme-nhapcu .ticket-barcode {
+    color: #24301e;
+    color: rgba(232, 238, 218, 0.85);
+  }
+
+  .ticket-card.theme-nhapcu .ticket-tear {
+    border-top-color: rgba(36, 48, 30, 0.28);
+    border-top-color: rgba(224, 234, 206, 0.22);
+  }
+
+  /* Chủ đề riêng cho thẻ 02: Nhập Vũ Hiên (xanh lam đêm rừng trúc & ánh đèn lồng vàng) */
+  /* Chủ đề Thẻ 02: Nhập Vũ Hiên (xanh lam đêm rừng trúc & đèn lồng vàng) */
+  .ticket-card.theme-nhapvuhien {
+    background: linear-gradient(180deg, #1b2b3d 0%, #101a26 100%);
+    color: #e4eef6;
+    background: linear-gradient(180deg, #1b2b3d 0%, #13202e 66%, #0f1824 100%);
+    color: #e6eff8;
+  }
+
+  .ticket-card.theme-nhapvuhien .ticket-art::after {
+    background: linear-gradient(to top, #1b2b3d 0%, transparent 42%);
+  }
+
+  .ticket-card.theme-nhapvuhien .ticket-stamp {
+    color: #eab95c;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.65));
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.7));
+  }
+
+  .ticket-card.theme-nhapvuhien .ticket-img {
+    object-position: center 62%;
+  }
+
+  .ticket-card.theme-nhapvuhien .stub-img {
+    object-position: center 68%;
+  }
+
+  .ticket-card.theme-nhapvuhien .stub-arch {
+    color: #dfb156;
+  }
+
+  .ticket-card.theme-nhapvuhien .ticket-note,
+  .ticket-card.theme-nhapvuhien .stub-ref {
+    color: rgba(220, 234, 246, 0.72);
+  }
+
+  .ticket-card.theme-nhapvuhien .stub-footer {
+    color: rgba(232, 242, 252, 0.88);
+    color: #dce9f5;
+  }
+
+  .ticket-card.theme-nhapvuhien .ticket-qr,
+  .ticket-card.theme-nhapvuhien .ticket-barcode {
+    color: #d6e6f4;
+    color: rgba(218, 234, 248, 0.85);
+  }
+
+  .ticket-card.theme-nhapvuhien .ticket-tear {
+    border-top-color: rgba(214, 230, 244, 0.24);
+    border-top-color: rgba(214, 230, 244, 0.22);
+  }
+
+  /* Chủ đề Thẻ 03: Quan Trường (đỏ chu sa trầm rèm trúc & áo lam mực) */
+  .ticket-card.theme-quantruong {
+    background: linear-gradient(180deg, #381e17 0%, #24130f 66%, #180d0a 100%);
+    color: #f4eae2;
+  }
+
+  .ticket-card.theme-quantruong .ticket-art::after {
+    background: linear-gradient(to top, #381e17 0%, transparent 42%);
+  }
+
+  .ticket-card.theme-quantruong .ticket-stamp {
+    color: #e27d52;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.72));
+  }
+
+  .ticket-card.theme-quantruong .ticket-img {
+    object-position: center 54%;
+  }
+
+  .ticket-card.theme-quantruong .stub-img {
+    object-position: center 62%;
+  }
+
+  .ticket-card.theme-quantruong .stub-arch {
+    color: #d97449;
+  }
+
+  .ticket-card.theme-quantruong .ticket-sub,
+  .ticket-card.theme-quantruong .ticket-note,
+  .ticket-card.theme-quantruong .stub-ref {
+    color: rgba(242, 228, 218, 0.74);
+  }
+
+  .ticket-card.theme-quantruong .stub-footer {
+    color: #f0dfd2;
+  }
+
+  .ticket-card.theme-quantruong .ticket-qr,
+  .ticket-card.theme-quantruong .ticket-barcode {
+    color: rgba(242, 226, 214, 0.85);
+  }
+
+  .ticket-card.theme-quantruong .ticket-tear {
+    border-top-color: rgba(242, 224, 210, 0.22);
+  }
+
+  /* Chủ đề Thẻ 04: Nhiễu Sự (xám rêu u tối & đỏ thẫm áo choàng) */
+  .ticket-card.theme-nhieusu {
+    background: linear-gradient(180deg, #232825 0%, #181c1a 66%, #121513 100%);
+    color: #eee8e2;
+  }
+
+  .ticket-card.theme-nhieusu .ticket-art::after {
+    background: linear-gradient(to top, #232825 0%, transparent 42%);
+  }
+
+  .ticket-card.theme-nhieusu .ticket-stamp {
+    color: #d8402f;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.75));
+  }
+
+  .ticket-card.theme-nhieusu .ticket-img {
+    object-position: center 30%;
+  }
+
+  .ticket-card.theme-nhieusu .stub-img {
+    object-position: center 32%;
+  }
+
+  .ticket-card.theme-nhieusu .stub-arch {
+    color: #c73a2b;
+  }
+
+  .ticket-card.theme-nhieusu .ticket-sub,
+  .ticket-card.theme-nhieusu .ticket-note,
+  .ticket-card.theme-nhieusu .stub-ref {
+    color: rgba(236, 228, 222, 0.72);
+  }
+
+  .ticket-card.theme-nhieusu .stub-footer {
+    color: #ece2da;
+  }
+
+  .ticket-card.theme-nhieusu .ticket-qr,
+  .ticket-card.theme-nhieusu .ticket-barcode {
+    color: rgba(236, 226, 218, 0.85);
+  }
+
+  .ticket-card.theme-nhieusu .ticket-tear {
+    border-top-color: rgba(236, 222, 212, 0.2);
+  }
+
+  /* Chủ đề Thẻ 05: Nhập Trầm Nguyệt (xanh lam xám áo thun & vàng da bò giày) */
+  .ticket-card.theme-tramnguyet {
+    background: linear-gradient(180deg, #2c3a52 0%, #1f2a3d 66%, #18202f 100%);
+    color: #eef1f6;
+  }
+
+  .ticket-card.theme-tramnguyet .ticket-art {
+    background: #f4f2ee;
+  }
+
+  .ticket-card.theme-tramnguyet .ticket-art::after {
+    background: linear-gradient(to top, #2c3a52 0%, transparent 38%);
+  }
+
+  .ticket-card.theme-tramnguyet .ticket-stamp {
+    color: #b8935a;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.25));
+  }
+
+  .ticket-card.theme-tramnguyet .ticket-img {
+    object-position: 62% 22%;
+  }
+
+  .ticket-card.theme-tramnguyet .stub-preview {
+    background: #f4f2ee;
+  }
+
+  .ticket-card.theme-tramnguyet .stub-img {
+    object-position: center 18%;
+  }
+
+  .ticket-card.theme-tramnguyet .stub-arch {
+    color: #c4a06a;
+  }
+
+  .ticket-card.theme-tramnguyet .ticket-sub,
+  .ticket-card.theme-tramnguyet .ticket-note,
+  .ticket-card.theme-tramnguyet .stub-ref {
+    color: rgba(226, 232, 244, 0.74);
+  }
+
+  .ticket-card.theme-tramnguyet .stub-footer {
+    color: #e6ebf4;
+  }
+
+  .ticket-card.theme-tramnguyet .ticket-qr,
+  .ticket-card.theme-tramnguyet .ticket-barcode {
+    color: rgba(228, 234, 246, 0.85);
+  }
+
+  .ticket-card.theme-tramnguyet .ticket-tear {
+    border-top-color: rgba(222, 230, 244, 0.22);
+  }
+
+  /* Chủ đề Thẻ 06: Phong Nguyệt (xám sương thủy mặc & lụa ngọc bích) */
+  .ticket-card.theme-phongnguyet {
+    background: linear-gradient(180deg, #26302d 0%, #1b2321 66%, #141a18 100%);
+    color: #eef2ee;
+  }
+
+  .ticket-card.theme-phongnguyet .ticket-art {
+    background: #e6e3dc;
+  }
+
+  .ticket-card.theme-phongnguyet .ticket-art::after {
+    background: linear-gradient(to top, #26302d 0%, transparent 40%);
+  }
+
+  .ticket-card.theme-phongnguyet .ticket-stamp {
+    color: #5f9a86;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.25));
+  }
+
+  .ticket-card.theme-phongnguyet .ticket-img {
+    object-position: 80% 30%;
+  }
+
+  .ticket-card.theme-phongnguyet .stub-img {
+    object-position: 82% 28%;
+  }
+
+  .ticket-card.theme-phongnguyet .stub-arch {
+    color: #6fae97;
+  }
+
+  .ticket-card.theme-phongnguyet .ticket-sub,
+  .ticket-card.theme-phongnguyet .ticket-note,
+  .ticket-card.theme-phongnguyet .stub-ref {
+    color: rgba(226, 236, 230, 0.74);
+  }
+
+  .ticket-card.theme-phongnguyet .stub-footer {
+    color: #e4ede8;
+  }
+
+  .ticket-card.theme-phongnguyet .ticket-qr,
+  .ticket-card.theme-phongnguyet .ticket-barcode {
+    color: rgba(228, 238, 232, 0.85);
+  }
+
+  .ticket-card.theme-phongnguyet .ticket-tear {
+    border-top-color: rgba(222, 236, 228, 0.22);
+  }
+
+  /* Chủ đề Thẻ 09: Phấn Diện Hàm Xuân (ngọc bích rèm trúc & bạch y) */
+  .ticket-card.theme-phandien {
+    background: linear-gradient(180deg, #1f2e28 0%, #16221d 66%, #101915 100%);
+    color: #ecf3ee;
+  }
+
+  .ticket-card.theme-phandien .ticket-art {
+    background: #d8e2d8;
+  }
+
+  .ticket-card.theme-phandien .ticket-art::after {
+    background: linear-gradient(to top, #1f2e28 0%, transparent 40%);
+  }
+
+  .ticket-card.theme-phandien .ticket-stamp {
+    color: #63c78f;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
+  }
+
+  .ticket-card.theme-phandien .ticket-img {
+    object-position: center 68%;
+  }
+
+  .ticket-card.theme-phandien .stub-img {
+    object-position: center 74%;
+  }
+
+  .ticket-card.theme-phandien .stub-arch {
+    color: #6fd09a;
+  }
+
+  .ticket-card.theme-phandien .ticket-sub,
+  .ticket-card.theme-phandien .ticket-note,
+  .ticket-card.theme-phandien .stub-ref {
+    color: rgba(224, 238, 230, 0.74);
+  }
+
+  .ticket-card.theme-phandien .stub-footer {
+    color: #e4f0e8;
+  }
+
+  .ticket-card.theme-phandien .ticket-qr,
+  .ticket-card.theme-phandien .ticket-barcode {
+    color: rgba(226, 240, 232, 0.85);
+  }
+
+  .ticket-card.theme-phandien .ticket-tear {
+    border-top-color: rgba(218, 238, 226, 0.22);
+  }
+
+  /* Chủ đề Thẻ 05 (Quốc): Từ Quân (đồng sẫm chiến trường & bạch y múa kiếm) */
+  .ticket-card.theme-tuquan {
+    background: linear-gradient(180deg, #323022 0%, #212017 66%, #161510 100%);
+    color: #f3efe4;
+  }
+
+  .ticket-card.theme-tuquan .ticket-art {
+    background: #2f2e21;
+  }
+
+  .ticket-card.theme-tuquan .ticket-art::after {
+    background: linear-gradient(to top, #323022 0%, transparent 40%);
+  }
+
+  .ticket-card.theme-tuquan .ticket-stamp {
+    color: #d9b372;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.72));
+  }
+
+  .ticket-card.theme-tuquan .ticket-img {
+    object-position: 50% 38%;
+  }
+
+  .ticket-card.theme-tuquan .stub-img {
+    object-position: 50% 42%;
+  }
+
+  .ticket-card.theme-tuquan .stub-arch {
+    color: #d4ad6b;
+  }
+
+  .ticket-card.theme-tuquan .ticket-sub,
+  .ticket-card.theme-tuquan .ticket-note,
+  .ticket-card.theme-tuquan .stub-ref {
+    color: rgba(240, 234, 218, 0.74);
+  }
+
+  .ticket-card.theme-tuquan .stub-footer {
+    color: #eee6d4;
+  }
+
+  .ticket-card.theme-tuquan .ticket-qr,
+  .ticket-card.theme-tuquan .ticket-barcode {
+    color: rgba(242, 235, 218, 0.85);
+  }
+
+  .ticket-card.theme-tuquan .ticket-tear {
+    border-top-color: rgba(238, 228, 206, 0.22);
+  }
+
+  /* Chủ đề Thẻ 02 (Trầm Nguyệt Gia): Nhị Gia Đến Đây! (đồng nâu mộc lan dát vàng) */
+  .ticket-card.theme-nhigia {
+    background: linear-gradient(180deg, #362419 0%, #241710 66%, #180f0a 100%);
+    color: #f6efe2;
+  }
+
+  .ticket-card.theme-nhigia .ticket-art {
+    background: #2d1e14;
+  }
+
+  .ticket-card.theme-nhigia .ticket-art::after {
+    background: linear-gradient(to top, #362419 0%, transparent 40%);
+  }
+
+  .ticket-card.theme-nhigia .ticket-stamp {
+    color: #e6be6c;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.75));
+  }
+
+  .ticket-card.theme-nhigia .ticket-img {
+    object-position: 18% 62%;
+    transform: scale(1.08);
+    transform-origin: 20% 78%;
+  }
+
+  .ticket-card.theme-nhigia:hover .ticket-img {
+    transform: scale(1.12);
+  }
+
+  .ticket-card.theme-nhigia .stub-img {
+    object-position: 24% 66%;
+    transform: scale(1.08);
+    transform-origin: 24% 80%;
+  }
+
+  .ticket-card.theme-nhigia .stub-arch {
+    color: #e2b862;
+  }
+
+  .ticket-card.theme-nhigia .ticket-sub,
+  .ticket-card.theme-nhigia .ticket-note,
+  .ticket-card.theme-nhigia .stub-ref {
+    color: rgba(244, 232, 212, 0.74);
+  }
+
+  .ticket-card.theme-nhigia .stub-footer {
+    color: #f3e5cd;
+  }
+
+  .ticket-card.theme-nhigia .ticket-qr,
+  .ticket-card.theme-nhigia .ticket-barcode {
+    color: rgba(244, 232, 212, 0.85);
+  }
+
+  .ticket-card.theme-nhigia .ticket-tear {
+    border-top-color: rgba(242, 224, 194, 0.22);
+  }
+
+  /* Chủ đề Thẻ 03 (Hoài Du Ký): Tương Tư (xanh mưa trầm & nón trúc bạc) */
+  .ticket-card.theme-tuongtu {
+    background: linear-gradient(180deg, #1f2d38 0%, #162129 66%, #10181e 100%);
+    color: #eaf0f5;
+  }
+
+  .ticket-card.theme-tuongtu .ticket-art {
+    background: #1b2730;
+  }
+
+  .ticket-card.theme-tuongtu .ticket-art::after {
+    background: linear-gradient(to top, #1f2d38 0%, transparent 40%);
+  }
+
+  .ticket-card.theme-tuongtu .ticket-stamp {
+    color: #8ab2cd;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.72));
+  }
+
+  .ticket-card.theme-tuongtu .ticket-img {
+    object-position: center 36%;
+  }
+
+  .ticket-card.theme-tuongtu .stub-img {
+    object-position: center 44%;
+  }
+
+  .ticket-card.theme-tuongtu .stub-arch {
+    color: #82aac6;
+  }
+
+  .ticket-card.theme-tuongtu .ticket-sub,
+  .ticket-card.theme-tuongtu .ticket-note,
+  .ticket-card.theme-tuongtu .stub-ref {
+    color: rgba(220, 232, 242, 0.74);
+  }
+
+  .ticket-card.theme-tuongtu .stub-footer {
+    color: #e2ecf4;
+  }
+
+  .ticket-card.theme-tuongtu .ticket-qr,
+  .ticket-card.theme-tuongtu .ticket-barcode {
+    color: rgba(220, 232, 242, 0.85);
+  }
+
+  .ticket-card.theme-tuongtu .ticket-tear {
+    border-top-color: rgba(212, 228, 240, 0.22);
+  }
+
+  /* Chủ đề Thẻ 04 (Hoài Du Ký): Ái (mực đêm trăng tròn & ánh hồng nguyệt trầm) */
+  .ticket-card.theme-ai {
+    background: linear-gradient(180deg, #2b2229 0%, #1d171c 66%, #141013 100%);
+    color: #f4edf0;
+  }
+
+  .ticket-card.theme-ai .ticket-art {
+    background: #1b171a;
+  }
+
+  .ticket-card.theme-ai .ticket-art::after {
+    background: linear-gradient(to top, #2b2229 0%, transparent 40%);
+  }
+
+  .ticket-card.theme-ai .ticket-stamp {
+    color: #dfb8c2;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.78));
+  }
+
+  .ticket-card.theme-ai .ticket-img {
+    object-position: 42% 62%;
+    transform: scale(1.14);
+    transform-origin: 42% 62%;
+  }
+
+  .ticket-card.theme-ai:hover .ticket-img {
+    transform: scale(1.18);
+  }
+
+  .ticket-card.theme-ai .stub-img {
+    object-position: 42% 68%;
+    transform: scale(1.14);
+    transform-origin: 42% 68%;
+  }
+
+  .ticket-card.theme-ai .stub-arch {
+    color: #d8aeb9;
+  }
+
+  .ticket-card.theme-ai .ticket-sub,
+  .ticket-card.theme-ai .ticket-note,
+  .ticket-card.theme-ai .stub-ref {
+    color: rgba(240, 226, 232, 0.74);
+  }
+
+  .ticket-card.theme-ai .stub-footer {
+    color: #f0e2e8;
+  }
+
+  .ticket-card.theme-ai .ticket-qr,
+  .ticket-card.theme-ai .ticket-barcode {
+    color: rgba(240, 226, 232, 0.85);
+  }
+
+  .ticket-card.theme-ai .ticket-tear {
+    border-top-color: rgba(238, 220, 228, 0.22);
+  }
+
+  /* Chủ đề Thẻ 01 (Lai Chương Hiên): Bái Sư (tùng xanh sương núi thanh đạm) */
+  .ticket-card.theme-baisu {
+    background: linear-gradient(180deg, #21302c 0%, #16211e 66%, #101816 100%);
+    color: #ecf3f0;
+  }
+
+  .ticket-card.theme-baisu .ticket-art {
+    background: #d5e2df;
+  }
+
+  .ticket-card.theme-baisu .ticket-art::after {
+    background: linear-gradient(to top, #21302c 0%, transparent 40%);
+  }
+
+  .ticket-card.theme-baisu .ticket-stamp {
+    color: #8cb8a8;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
+  }
+
+  .ticket-card.theme-baisu .ticket-img {
+    object-position: center 62%;
+  }
+
+  .ticket-card.theme-baisu .stub-img {
+    object-position: center 68%;
+  }
+
+  .ticket-card.theme-baisu .stub-arch {
+    color: #82b0a0;
+  }
+
+  .ticket-card.theme-baisu .ticket-sub,
+  .ticket-card.theme-baisu .ticket-note,
+  .ticket-card.theme-baisu .stub-ref {
+    color: rgba(224, 238, 233, 0.74);
+  }
+
+  .ticket-card.theme-baisu .stub-footer {
+    color: #e4f0ec;
+  }
+
+  .ticket-card.theme-baisu .ticket-qr,
+  .ticket-card.theme-baisu .ticket-barcode {
+    color: rgba(224, 238, 233, 0.85);
+  }
+
+  .ticket-card.theme-baisu .ticket-tear {
+    border-top-color: rgba(216, 236, 229, 0.22);
+  }
+
+  /* Chủ đề Thẻ 02 (Lai Chương Hiên): Khai Đỉnh Khởi Môn (lục ngọc tán lá nắng hạ) */
+  .ticket-card.theme-khaidinh {
+    background: linear-gradient(180deg, #1b3127 0%, #13241c 66%, #0d1914 100%);
+    color: #eaf5ef;
+  }
+
+  .ticket-card.theme-khaidinh .ticket-art {
+    background: #8ee0b4;
+  }
+
+  .ticket-card.theme-khaidinh .ticket-art::after {
+    background: linear-gradient(to top, #1b3127 0%, transparent 40%);
+  }
+
+  .ticket-card.theme-khaidinh .ticket-stamp {
+    color: #6fd89c;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
+  }
+
+  .ticket-card.theme-khaidinh .ticket-img {
+    object-position: center 72%;
+  }
+
+  .ticket-card.theme-khaidinh .stub-img {
+    object-position: center 76%;
+  }
+
+  .ticket-card.theme-khaidinh .stub-arch {
+    color: #66cf93;
+  }
+
+  .ticket-card.theme-khaidinh .ticket-sub,
+  .ticket-card.theme-khaidinh .ticket-note,
+  .ticket-card.theme-khaidinh .stub-ref {
+    color: rgba(220, 240, 228, 0.74);
+  }
+
+  .ticket-card.theme-khaidinh .stub-footer {
+    color: #e2f3ea;
+  }
+
+  .ticket-card.theme-khaidinh .ticket-qr,
+  .ticket-card.theme-khaidinh .ticket-barcode {
+    color: rgba(220, 240, 228, 0.85);
+  }
+
+  .ticket-card.theme-khaidinh .ticket-tear {
+    border-top-color: rgba(212, 238, 224, 0.22);
+  }
+
+  /* Chủ đề Thẻ 05 (Hoài Du Ký): Phận (tím khói sương đêm & mực bạc) */
+  .ticket-card.theme-phan {
+    background: linear-gradient(180deg, #262430 0%, #1a1821 66%, #111016 100%);
+    color: #efedf4;
+  }
+
+  .ticket-card.theme-phan .ticket-art {
+    background: #1b1a22;
+  }
+
+  .ticket-card.theme-phan .ticket-art::after {
+    background: linear-gradient(to top, #262430 0%, transparent 40%);
+  }
+
+  .ticket-card.theme-phan .ticket-stamp {
+    color: #c2bcd4;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.78));
+  }
+
+  .ticket-card.theme-phan .ticket-img {
+    object-position: 52% 28%;
+    transform: scale(1.12);
+    transform-origin: 52% 28%;
+  }
+
+  .ticket-card.theme-phan:hover .ticket-img {
+    transform: scale(1.16);
+  }
+
+  .ticket-card.theme-phan .stub-img {
+    object-position: 52% 26%;
+    transform: scale(1.12);
+    transform-origin: 52% 26%;
+  }
+
+  .ticket-card.theme-phan .stub-arch {
+    color: #b7b0cc;
+  }
+
+  .ticket-card.theme-phan .ticket-sub,
+  .ticket-card.theme-phan .ticket-note,
+  .ticket-card.theme-phan .stub-ref {
+    color: rgba(228, 224, 240, 0.74);
+  }
+
+  .ticket-card.theme-phan .stub-footer {
+    color: #e8e5f2;
+  }
+
+  .ticket-card.theme-phan .ticket-qr,
+  .ticket-card.theme-phan .ticket-barcode {
+    color: rgba(228, 224, 240, 0.85);
+  }
+
+  .ticket-card.theme-phan .ticket-tear {
+    border-top-color: rgba(224, 218, 238, 0.22);
+  }
+
+  /* Phần trên của vé (66%) */
+  .ticket-top {
+    height: 66%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ticket-art {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    background: transparent;
+  }
+
+  /* Chuyển màu mượt từ đáy tranh sang phần chữ */
+  .ticket-art::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .ticket-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ticket-card:hover .ticket-img {
+    transform: scale(1.04);
+  }
+
+  .ticket-stamp {
+    position: absolute;
+    top: 14px;
+    left: 12px;
+    top: 18px;
+    left: 16px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .ticket-vert {
+    writing-mode: vertical-rl;
+    font-size: 9px;
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    letter-spacing: 0.22em;
+  }
+
+  .ticket-info {
+    padding: 10px 12px 12px;
+    padding: 10px 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .ticket-info-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .ticket-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ticket-sub {
+    font-size: 8.5px;
+    color: rgba(22, 24, 22, 0.58);
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  .ticket-info-foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .ticket-note {
+    flex: 1;
+    margin: 0;
+    font-size: 9px;
+    line-height: 1.4;
+    color: rgba(22, 24, 22, 0.68);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .ticket-qr {
+    flex-shrink: 0;
+    color: #161816;
+  }
+
+  /* Đường xé ngang ở eo 66% */
+  .ticket-tear {
+    height: 0;
+    margin: 0 14px;
+    border-top: 1px dashed rgba(22, 24, 22, 0.22);
+    margin: 0 15px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.18);
+  }
+
+  /* Phần cuống vé phía dưới (34%) */
+  .ticket-stub {
+    position: relative;
+    height: 34%;
+    padding: 10px 12px 14px;
+    padding: 10px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    gap: 6px;
+  }
+
+  .stub-code {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .ticket-barcode {
+    width: 100%;
+    height: 16px;
+    color: #161816;
+    height: 15px;
+    display: block;
+  }
+
+  .stub-ref {
+    font-size: 7.5px;
+    letter-spacing: 0.2em;
+    color: rgba(22, 24, 22, 0.58);
+    text-align: center;
+  }
+
+  /* Nửa bông hoa 4 cánh nhô nhẹ trên khung ảnh cuống vé giống bản mẫu */
+  .stub-arch {
+    height: 14px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    margin-bottom: -6px;
+    opacity: 0.85;
+  }
+
+  .stub-arch svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .stub-preview {
+    flex: 1;
+    min-height: 0;
+    border-radius: 6px;
+    border-radius: 7px;
+    overflow: hidden;
+    background: rgba(22, 24, 22, 0.06);
+    background: rgba(0, 0, 0, 0.22);
+  }
+
+  .stub-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .stub-footer {
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(22, 24, 22, 0.72);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  @media (max-width: 900px) {
+    .ticket-slot {
+      flex: 0 0 calc((100% - var(--ticket-gap)) / 2);
+    }
+
+    .ticket-story-pop {
+      left: 50% !important;
+      top: auto !important;
+      bottom: 16px;
+      width: min(320px, calc(100vw - 32px));
+      transform: translate3d(-50%, 0, 0);
+    }
+
+    .story-modal {
+      grid-template-columns: 1fr;
+      grid-template-rows: 220px minmax(0, 1fr);
+      height: 88vh;
+      max-height: 88vh;
+    }
+
+    .story-modal-art {
+      min-height: 0;
+      height: 220px;
+    }
+  }
+
+  /* ===== Hộp xem đầy đủ câu chuyện khi bấm vào thẻ ===== */
+  .story-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    animation: modalFadeIn 0.22s ease both;
+  }
+
+  @keyframes modalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .story-modal {
+    width: min(920px, 100%);
+    height: min(86vh, 700px);
+    max-height: 86vh;
+    display: grid;
+    grid-template-columns: 40% 60%;
+    grid-template-rows: minmax(0, 1fr);
+    border-radius: 18px;
+    overflow: hidden;
+    background: #141716;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 32px 72px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    color: #eef1e8;
+    animation: modalSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes modalSlideUp {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .story-modal-art {
+    position: relative;
+    min-height: 360px;
+    background: #0d100f;
+    overflow: hidden;
+  }
+
+  .story-modal-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .story-modal-art::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, transparent 38%);
+    pointer-events: none;
+  }
+
+  .story-modal-art-meta {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 14px;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    font-size: 9.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(242, 245, 238, 0.76);
+  }
+
+  .story-modal-content {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 24px 28px 26px;
+  }
+
+  .story-modal-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .story-modal-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(232, 236, 226, 0.56);
+  }
+
+  .story-modal-dot {
+    opacity: 0.45;
+  }
+
+  .story-modal-close {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(240, 244, 236, 0.78);
+    font-size: 18px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .story-modal-close:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+  }
+
+  .story-modal-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #f4f7ee;
+  }
+
+  .story-modal-quote {
+    margin: 8px 0 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+    font-style: italic;
+    font-weight: 300;
+    color: rgba(230, 236, 224, 0.68);
+  }
+
+  .story-modal-rule {
+    height: 1px;
+    margin: 16px 0;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.2), transparent);
+    flex-shrink: 0;
+  }
+
+  .story-modal-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 6px 20px 0;
+  }
+
+  .story-modal-body {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.82;
+    font-weight: 300;
+    color: rgba(240, 243, 235, 0.9);
+    white-space: pre-line;
+  }
+
+  /* Đồng bộ màu hộp xem đầy đủ theo từng thẻ */
+  .story-modal.theme-nhapcu {
+    background: linear-gradient(180deg, #212a1c 0%, #151b12 100%);
+    border-color: rgba(180, 201, 142, 0.26);
+  }
+  .story-modal.theme-nhapcu .story-modal-section { color: #b4c98e; }
+
+  .story-modal.theme-nhapvuhien {
+    background: linear-gradient(180deg, #162333 0%, #0e1722 100%);
+    border-color: rgba(234, 185, 92, 0.26);
+  }
+  .story-modal.theme-nhapvuhien .story-modal-section { color: #eab95c; }
+
+  .story-modal.theme-quantruong {
+    background: linear-gradient(180deg, #2b1712 0%, #190d0a 100%);
+    border-color: rgba(226, 125, 82, 0.28);
+  }
+  .story-modal.theme-quantruong .story-modal-section { color: #e27d52; }
+
+  .story-modal.theme-nhieusu {
+    background: linear-gradient(180deg, #1d211f 0%, #121513 100%);
+    border-color: rgba(216, 64, 47, 0.28);
+  }
+  .story-modal.theme-nhieusu .story-modal-section { color: #d8402f; }
+
+  .story-modal.theme-tramnguyet {
+    background: linear-gradient(180deg, #222e42 0%, #151d2b 100%);
+    border-color: rgba(196, 160, 106, 0.28);
+  }
+  .story-modal.theme-tramnguyet .story-modal-section { color: #c4a06a; }
+
+  .story-modal.theme-phongnguyet {
+    background: linear-gradient(180deg, #1e2724 0%, #131917 100%);
+    border-color: rgba(111, 174, 151, 0.28);
+  }
+  .story-modal.theme-phongnguyet .story-modal-section { color: #6fae97; }
+
+  .story-modal.theme-phandien {
+    background: linear-gradient(180deg, #192621 0%, #101915 100%);
+    border-color: rgba(114, 207, 156, 0.28);
+  }
+  .story-modal.theme-phandien .story-modal-section { color: #72cf9c; }
+
+  .story-modal.theme-tuquan {
+    background: linear-gradient(180deg, #28261b 0%, #161510 100%);
+    border-color: rgba(217, 179, 114, 0.28);
+  }
+  .story-modal.theme-tuquan .story-modal-section { color: #d9b372; }
+
+  .story-modal.theme-nhigia {
+    background: linear-gradient(180deg, #2d1e14 0%, #180f0a 100%);
+    border-color: rgba(230, 190, 108, 0.28);
+  }
+  .story-modal.theme-nhigia .story-modal-section { color: #e6be6c; }
+  .story-modal.theme-nhigia .story-modal-img {
+    object-position: 20% 62%;
+    transform: scale(1.08);
+    transform-origin: 20% 78%;
+  }
+
+  .story-modal.theme-tuongtu {
+    background: linear-gradient(180deg, #1b2730 0%, #10181e 100%);
+    border-color: rgba(134, 174, 201, 0.28);
+  }
+  .story-modal.theme-tuongtu .story-modal-section { color: #86aec9; }
+
+  .story-modal.theme-ai {
+    background: linear-gradient(180deg, #251d23 0%, #141013 100%);
+    border-color: rgba(223, 184, 194, 0.28);
+  }
+  .story-modal.theme-ai .story-modal-section { color: #dfb8c2; }
+  .story-modal.theme-ai .story-modal-img {
+    object-position: 42% 60%;
+    transform: scale(1.14);
+    transform-origin: 42% 60%;
+  }
+
+  .story-modal.theme-baisu {
+    background: linear-gradient(180deg, #1b2824 0%, #101816 100%);
+    border-color: rgba(140, 184, 168, 0.28);
+  }
+  .story-modal.theme-baisu .story-modal-section { color: #8cb8a8; }
+  .story-modal.theme-baisu .story-modal-img {
+    object-position: center 60%;
+  }
+
+  .story-modal.theme-khaidinh {
+    background: linear-gradient(180deg, #172a21 0%, #0d1914 100%);
+    border-color: rgba(111, 216, 156, 0.28);
+  }
+  .story-modal.theme-khaidinh .story-modal-section { color: #6fd89c; }
+  .story-modal.theme-khaidinh .story-modal-img {
+    object-position: center 68%;
+  }
+
+  .story-modal.theme-phan {
+    background: linear-gradient(180deg, #211f2a 0%, #111016 100%);
+    border-color: rgba(194, 188, 212, 0.28);
+  }
+  .story-modal.theme-phan .story-modal-section { color: #c2bcd4; }
+  .story-modal.theme-phan .story-modal-img {
+    object-position: 52% 24%;
+    transform: scale(1.12);
+    transform-origin: 52% 24%;
+  }

@@ -1,0 +1,23 @@
+{
+  "name": "he-thong-luu-tru-du-an",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hệ thống lưu trữ dự án cá nhân - Frontend (React + Vite) & Backend (Node + Express)",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "dev:backend": "npm run dev -w backend",
+    "dev:frontend": "npm run dev -w frontend",
+    "build": "npm run build -w frontend",
+    "start": "npm run start -w backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "overrides": {
+    "rollup": "npm:@rollup/wasm-node@^4.30.0"
+  }
+}

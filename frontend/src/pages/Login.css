@@ -1,0 +1,514 @@
+/* ===== Màn hình khóa iPad - Nền tối dịu, đồng hồ & chữ nổi bật ===== */
+.login-page {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: #f4f6ee;
+  background: var(--bg-deep);
+  user-select: none;
+}
+
+.screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  container-type: size;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.screen.is-pass {
+  cursor: default;
+}
+
+/* Giảm độ sáng nền để dịu mắt và tôn nổi đồng hồ + chữ */
+.wallpaper {
+  position: absolute;
+  inset: -28px;
+  background: url('/wallpaper.jpg?v=3') center / cover no-repeat;
+  filter: saturate(0.74) brightness(0.56) contrast(1.06);
+  transition: transform 0.25s ease-out, filter 0.6s var(--ease);
+  will-change: transform, filter;
+}
+.is-pass .wallpaper {
+  filter: blur(18px) saturate(0.68) brightness(0.42);
+  transition: transform 0.6s var(--ease), filter 0.6s var(--ease);
+}
+.is-entering .wallpaper {
+  filter: blur(8px) brightness(0.62);
+  transition: transform 0.6s var(--ease), filter 0.6s var(--ease);
+}
+
+/* Lớp phủ tối sâu theo tông xanh rêu (#131b11) dìm vùng sáng sau đồng hồ */
+.shade {
+  position: absolute;
+  inset: 0;
+  background:
+    rgba(13, 20, 12, 0.34),
+    radial-gradient(ellipse 56% 42% at 50% 28%, rgba(10, 17, 10, 0.58), transparent 72%),
+    linear-gradient(to bottom, rgba(8, 14, 8, 0.72) 0%, transparent 26%),
+    linear-gradient(to top, rgba(8, 13, 8, 0.84) 0%, transparent 34%);
+  pointer-events: none;
+}
+
+/* Đom đóm ánh vàng-xanh chớp tắt chậm rãi */
+.fireflies {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 0.5s var(--ease);
+}
+.is-pass .fireflies,
+.is-entering .fireflies { opacity: 0.25; }
+.fireflies span {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f5f2b8 0%, rgba(196, 228, 134, 0.75) 45%, transparent 75%);
+  box-shadow: 0 0 12px 2px rgba(214, 232, 146, 0.5);
+  opacity: 0;
+  animation: firefly 12s ease-in-out infinite;
+}
+.fireflies span:nth-child(1) { left: 10%; top: 68%; animation-duration: 11s; animation-delay: 0s; }
+.fireflies span:nth-child(2) { left: 22%; top: 54%; width: 4px; height: 4px; animation-duration: 14s; animation-delay: 1.8s; }
+.fireflies span:nth-child(3) { left: 34%; top: 76%; width: 6px; height: 6px; animation-duration: 13s; animation-delay: 3.4s; }
+.fireflies span:nth-child(4) { left: 46%; top: 62%; width: 4px; height: 4px; animation-duration: 16s; animation-delay: 0.7s; }
+.fireflies span:nth-child(5) { left: 58%; top: 72%; animation-duration: 12s; animation-delay: 4.5s; }
+.fireflies span:nth-child(6) { left: 72%; top: 56%; width: 6px; height: 6px; animation-duration: 15s; animation-delay: 2.2s; }
+.fireflies span:nth-child(7) { left: 84%; top: 70%; width: 4px; height: 4px; animation-duration: 13s; animation-delay: 5.1s; }
+.fireflies span:nth-child(8) { left: 91%; top: 48%; width: 5px; height: 5px; animation-duration: 17s; animation-delay: 1.2s; }
+.fireflies span:nth-child(9) { left: 16%; top: 38%; width: 3px; height: 3px; animation-duration: 15s; animation-delay: 6.2s; }
+.fireflies span:nth-child(10) { left: 66%; top: 40%; width: 3px; height: 3px; animation-duration: 14s; animation-delay: 3.9s; }
+
+@keyframes firefly {
+  0%   { transform: translate(0, 14px) scale(0.6); opacity: 0; }
+  20%  { opacity: 0.85; }
+  45%  { transform: translate(16px, -18px) scale(1.05); opacity: 0.35; }
+  70%  { transform: translate(-8px, -40px) scale(0.95); opacity: 0.9; }
+  100% { transform: translate(12px, -64px) scale(0.5); opacity: 0; }
+}
+
+/* Thanh trạng thái */
+.status-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+  font-size: clamp(12.5px, 1.05vw, 14.5px);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #eef2e6;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+.status-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #b8cca0;
+  box-shadow: 0 0 10px rgba(184, 204, 160, 0.75);
+}
+.status-sep { opacity: 0.55; }
+.status-muted { opacity: 0.9; font-variant-numeric: tabular-nums; }
+.status-icons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(14, 22, 13, 0.68);
+  border: 1px solid rgba(196, 208, 180, 0.28);
+  backdrop-filter: blur(10px);
+  color: #e8ede0;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.sound-toggle:hover {
+  background: rgba(24, 36, 22, 0.85);
+  color: #fff;
+}
+.sound-toggle.is-on {
+  border-color: rgba(214, 228, 162, 0.65);
+  color: #edf2d4;
+  box-shadow: 0 0 14px rgba(190, 214, 142, 0.22);
+}
+
+/* Đồng hồ & chữ nổi bật rõ trên nền tối */
+.lock {
+  position: absolute;
+  top: 10cqh;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.25s ease-out, opacity 0.45s;
+  pointer-events: none;
+}
+.lock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: rgba(12, 20, 12, 0.72);
+  border: 1px solid rgba(206, 218, 188, 0.34);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  font-size: clamp(13px, 1.1vw, 15px);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: #f4f6ee;
+  margin-bottom: 14px;
+}
+.lock-badge svg { color: #c8d8b2; }
+
+.lock-time {
+  font-family: 'Saira Extra Condensed', sans-serif;
+  font-size: clamp(114px, 18vw, 232px);
+  font-weight: 500;
+  line-height: 0.82;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums lining-nums;
+  display: flex;
+  align-items: center;
+  transform: scaleY(1.22);
+  transform-origin: center;
+  margin: 12px 0 22px;
+  filter:
+    drop-shadow(0 10px 28px rgba(0, 0, 0, 0.88))
+    drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85))
+    drop-shadow(0 0 28px rgba(208, 224, 184, 0.18));
+}
+.lock-time > span:not(.colon) {
+  background: linear-gradient(
+    180deg,
+    #fbfcf8 0%,
+    #e5ecd6 55%,
+    #c2d1ab 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.22);
+}
+.lock-time .colon {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.14em;
+  margin: 0 0.08em;
+}
+.lock-time .colon i {
+  display: block;
+  width: 0.085em;
+  height: 0.23em;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f8faf3, #cad7b4);
+}
+
+.is-pass .lock,
+.is-entering .lock {
+  transform: translateY(-28cqh) !important;
+  opacity: 0 !important;
+  pointer-events: none;
+  transition: transform 0.55s var(--ease), opacity 0.4s;
+}
+.is-pass .msg-stack,
+.is-entering .msg-stack {
+  pointer-events: none;
+}
+
+/* Thông báo tin nhắn cổ phong ngay dưới đồng hồ - hỗ trợ vuốt ngang để xóa */
+.msg-stack {
+  margin-top: 26px;
+  width: min(490px, 90vw);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.msg-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 8px;
+}
+.msg-app-label {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(238, 242, 230, 0.88);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.msg-swipe-track {
+  position: relative;
+  border-radius: 24px;
+  overflow: visible;
+}
+
+.msg-delete-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  padding: 0 22px;
+  background: linear-gradient(135deg, rgba(140, 48, 42, 0.52), rgba(92, 30, 28, 0.65));
+  border: 1px solid rgba(232, 138, 128, 0.28);
+  backdrop-filter: blur(12px);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #f6d5d0;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.msg-delete-bg.is-shown {
+  opacity: 1;
+}
+
+.msg-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(28, 42, 25, 0.34), rgba(14, 22, 14, 0.42));
+  border: 1px solid rgba(224, 234, 208, 0.24);
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+  backdrop-filter: blur(18px) saturate(1.35);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  cursor: grab;
+  touch-action: pan-y;
+  transition: transform 0.34s var(--ease), opacity 0.28s var(--ease), border-color 0.2s;
+}
+.msg-card:hover {
+  border-color: rgba(220, 232, 200, 0.4);
+}
+.msg-card.is-swiping {
+  cursor: grabbing;
+  transition: none;
+}
+.msg-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  overflow: hidden;
+  border: 1px solid rgba(226, 236, 210, 0.22);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.38);
+  margin-top: 2px;
+}
+.msg-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.msg-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+}
+.msg-quote {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.48;
+  color: #f8faf3;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+}
+.msg-note {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.5;
+  color: rgba(236, 240, 228, 0.88);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+}
+.msg-time {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 300;
+  color: rgba(226, 232, 214, 0.6);
+  margin-top: 3px;
+}
+
+/* Bảng thông báo nhỏ kiểu iPadOS (bán trong suốt) */
+.alert-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  pointer-events: none;
+}
+
+.alert-box {
+  width: min(330px, 86vw);
+  border-radius: 22px;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(28, 42, 25, 0.56), rgba(14, 22, 14, 0.68));
+  border: 1px solid rgba(220, 232, 202, 0.24);
+  -webkit-backdrop-filter: blur(24px) saturate(1.3);
+  backdrop-filter: blur(24px) saturate(1.3);
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  opacity: 0;
+  transform: scale(0.92);
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease), transform 0.42s var(--ease);
+}
+.is-pass .alert-box {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+.is-entering .alert-box {
+  opacity: 0;
+  transform: scale(1.06);
+}
+
+.alert-body {
+  padding: 24px 22px 20px;
+  text-align: center;
+}
+.alert-text {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.58;
+  color: #f6f8f0;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+}
+
+.alert-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid rgba(214, 226, 196, 0.18);
+}
+.alert-btn {
+  padding: 13px 12px;
+  border: 0;
+  background: transparent;
+  color: #e6ecd8;
+  font: inherit;
+  font-size: 14.5px;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s;
+}
+.alert-btn + .alert-btn {
+  border-left: 1px solid rgba(214, 226, 196, 0.18);
+}
+.alert-btn:hover {
+  background: rgba(232, 240, 218, 0.12);
+  color: #fff;
+}
+.alert-ok {
+  font-weight: 600;
+  color: #d6e6be;
+}
+.alert-cancel {
+  font-weight: 400;
+  color: rgba(238, 242, 230, 0.82);
+}
+
+/* Gợi ý mở khóa */
+.hint-wrap {
+  position: absolute;
+  bottom: 5cqh;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+.hint-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: rgba(12, 20, 12, 0.76);
+  border: 1px solid rgba(206, 218, 188, 0.34);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  font-size: clamp(12.5px, 0.98vw, 14.5px);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: #f0f4e8;
+  animation: breathe 3s ease-in-out infinite;
+}
+.chevron {
+  width: 7px;
+  height: 7px;
+  border-top: 2px solid #cadab2;
+  border-left: 2px solid #cadab2;
+  transform: rotate(45deg) translateY(2px);
+}
+.is-pass .hint-wrap,
+.is-entering .hint-wrap { opacity: 0 !important; }
+.is-pass .hint-pill,
+.is-entering .hint-pill { animation: none; }
+
+@keyframes breathe {
+  0%, 100% { transform: translateY(0); opacity: 0.88; }
+  50% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* Thanh home */
+.home-bar {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  width: min(176px, 28vw);
+  height: 4px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: rgba(240, 244, 232, 0.65);
+}
+
+@media (max-width: 680px) {
+  .status-bar { padding: 12px 16px; }
+  .sound-toggle span { display: none; }
+  .lock { top: 10cqh; }
+}

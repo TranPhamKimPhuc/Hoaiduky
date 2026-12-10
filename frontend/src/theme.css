@@ -1,0 +1,30 @@
+/* ===== Bảng màu đồng bộ (Dark Forest Olive & Antique Ivory) ===== */
+:root {
+  --bg-deep: #131b11;
+  --bg-forest: #1b2618;
+  --bg-surface: rgba(27, 38, 24, 0.68);
+  --bg-surface-strong: rgba(22, 31, 19, 0.82);
+  --border-moss: rgba(182, 188, 168, 0.22);
+  --accent-moss: #9ba78e;
+  --accent-moss-soft: rgba(155, 167, 142, 0.34);
+  --text-ivory: #e8e5da;
+  --text-muted: rgba(232, 229, 218, 0.72);
+}
+
+* {
+  box-sizing: border-box;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg-forest);
+  color: var(--text-ivory);
+  font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}

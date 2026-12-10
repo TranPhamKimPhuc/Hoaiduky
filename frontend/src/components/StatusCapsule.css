@@ -1,0 +1,270 @@
+/* ===== Viên kính trạng thái & bảng điều khiển âm thanh đồng bộ trong/ngoài ===== */
+.status-capsule-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ipad-status-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px 4px 5px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(24, 36, 22, 0.48), rgba(12, 19, 12, 0.62));
+  border: 1px solid rgba(220, 232, 204, 0.22);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.cap-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: rgba(238, 242, 230, 0.86);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 400;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.cap-btn:hover {
+  background: rgba(232, 240, 218, 0.14);
+  color: #fff;
+}
+.cap-btn.is-on {
+  background: rgba(184, 204, 160, 0.24);
+  color: #edf4d8;
+}
+
+.nav-track-name {
+  max-width: 140px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-wave {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+.nav-wave i {
+  display: block;
+  width: 2px;
+  border-radius: 99px;
+  background: #c8e4ac;
+  animation: navWave 0.85s ease-in-out infinite alternate;
+}
+.nav-wave i:nth-child(1) { height: 6px; }
+.nav-wave i:nth-child(2) { height: 12px; animation-delay: 0.2s; }
+.nav-wave i:nth-child(3) { height: 8px; animation-delay: 0.4s; }
+@keyframes navWave {
+  from { transform: scaleY(0.35); }
+  to { transform: scaleY(1); }
+}
+
+.cap-divider {
+  width: 1px;
+  height: 14px;
+  background: rgba(218, 230, 202, 0.22);
+  margin: 0 6px;
+}
+
+.ipad-sys-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(242, 246, 234, 0.92);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bảng điều khiển nhạc & âm lượng */
+.audio-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 60;
+  width: min(330px, 88vw);
+  padding: 14px;
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: linear-gradient(155deg, rgba(26, 38, 24, 0.84), rgba(12, 18, 12, 0.92));
+  border: 1px solid rgba(220, 232, 204, 0.24);
+  -webkit-backdrop-filter: blur(24px) saturate(1.3);
+  backdrop-filter: blur(24px) saturate(1.3);
+  box-shadow:
+    0 20px 48px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  animation: popDrop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  text-shadow: none;
+}
+@keyframes popDrop {
+  from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+.audio-now {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.audio-art {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.audio-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.audio-meta strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: #f6f8f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.audio-meta span {
+  font-size: 11px;
+  color: rgba(232, 236, 222, 0.7);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.audio-bar {
+  margin-top: 4px;
+  height: 3px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+.audio-bar-fill {
+  height: 100%;
+  background: #d6e8be;
+  transition: width 0.2s linear;
+}
+.audio-trans {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.audio-trans button {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f4f6ee;
+  font-size: 11px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.18s;
+}
+.audio-trans button:hover { background: rgba(255, 255, 255, 0.2); }
+.audio-trans button.is-main {
+  width: 32px;
+  height: 32px;
+  background: #d8e6c4;
+  color: #142014;
+  font-size: 12px;
+}
+
+.audio-vol-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+}
+.vol-step {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #f4f6ee;
+  font-size: 14px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.vol-step:hover { background: rgba(255, 255, 255, 0.22); }
+.audio-range {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.2);
+  outline: 0;
+  cursor: pointer;
+}
+.audio-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #f6f8f0;
+}
+.vol-pct {
+  min-width: 32px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: rgba(232, 236, 222, 0.78);
+}
+
+.audio-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 2px;
+}
+.ambient-chip {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 226, 196, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(232, 236, 222, 0.82);
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.ambient-chip.is-on {
+  background: rgba(184, 204, 160, 0.24);
+  border-color: rgba(206, 226, 182, 0.5);
+  color: #edf4d8;
+}
+.open-sp-link {
+  font-size: 11.5px;
+  color: #c8dab2;
+  text-decoration: none;
+}
+.open-sp-link:hover { color: #fff; }
+
+@media (max-width: 680px) {
+  .ipad-sys-icons,
+  .cap-divider { display: none; }
+}

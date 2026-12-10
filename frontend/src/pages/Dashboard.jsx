@@ -1,0 +1,58 @@
+import { Link } from 'react-router-dom';
+import './Dashboard.css';
+
+const FRAMES = [
+  { src: '/frame-1.jpg', caption: 'Sơn lâm · Sương sớm' },
+  { src: '/frame-2.jpg', caption: 'Hiên mưa · Tĩnh lặng' },
+];
+
+const APPS = [
+  {
+    name: 'SPOTIFY',
+    icon: '/icon-spotify.jpg',
+    to: '/spotify',
+  },
+  {
+    name: 'DIARY',
+    icon: '/icon-hoaiduky.png',
+    to: '/hoai-du-ky',
+    padded: true,
+  },
+  {
+    name: 'RELATIONSHIP',
+    icon: '/icon-relationship.jpg',
+    to: '/relationship',
+    objectPosition: 'center 28%',
+  },
+];
+
+export default function Dashboard() {
+  return (
+    <div className="desk-wrap">
+      <aside className="left-frames" aria-label="Hai khung ảnh">
+        {FRAMES.map((item, idx) => (
+          <figure key={item.src} className={`photo-frame frame-${idx + 1}`}>
+            <img src={item.src} alt={item.caption} className="photo-img" />
+            <div className="photo-vignette" />
+            <figcaption className="photo-caption">{item.caption}</figcaption>
+          </figure>
+        ))}
+      </aside>
+
+      <section className="ipad-apps" aria-label="Ứng dụng">
+        {APPS.map((app) => (
+          <Link key={app.name} to={app.to} className="ipad-app-tile">
+            <span className={`ipad-app-icon ${app.padded ? 'is-padded' : ''}`}>
+              <img
+                src={app.icon}
+                alt={app.name}
+                style={app.objectPosition ? { objectPosition: app.objectPosition } : undefined}
+              />
+            </span>
+            <span className="ipad-app-label">{app.name}</span>
+          </Link>
+        ))}
+      </section>
+    </div>
+  );
+}

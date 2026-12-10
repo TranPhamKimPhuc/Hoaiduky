@@ -1,0 +1,49 @@
+.relationship-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 70% 55% at 50% 48%, #0e1210 0%, #000000 72%);
+  pointer-events: none;
+}
+
+.rel-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 48px;
+}
+
+.rel-coming {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  user-select: none;
+}
+
+.rel-eyebrow {
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: 0.34em;
+  color: rgba(232, 236, 226, 0.42);
+}
+
+.rel-rule {
+  width: 36px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(232, 236, 226, 0.35), transparent);
+}
+
+.rel-title {
+  margin: 0;
+  font-family: 'Saira Extra Condensed', 'Be Vietnam Pro', sans-serif;
+  font-size: clamp(44px, 6vw, 68px);
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-indent: 0.24em;
+  color: rgba(242, 245, 236, 0.9);
+  line-height: 1.05;
+}
