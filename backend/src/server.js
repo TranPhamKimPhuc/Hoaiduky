@@ -8,7 +8,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT || 4000;
 
 // Phục vụ frontend đã build khi chạy production local
-const distDir = path.resolve(__dirname, '../../frontend/dist');
+const distDir = path.resolve(__dirname, '../../dist');
 if (fs.existsSync(distDir)) {
   app.use(express.static(distDir));
   app.get('*', (_req, res) => res.sendFile(path.join(distDir, 'index.html')));
