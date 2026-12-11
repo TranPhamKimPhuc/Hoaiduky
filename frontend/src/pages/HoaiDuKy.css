@@ -371,6 +371,24 @@
   color: #c2bcd4;
 }
 
+.ticket-story-pop.theme-ket {
+  background: rgba(28, 20, 18, 0.92);
+  border-color: rgba(185, 124, 112, 0.3);
+}
+
+.ticket-story-pop.theme-ket .story-pop-no {
+  color: #b97c70;
+}
+
+.ticket-story-pop.theme-tamdo {
+  background: rgba(27, 36, 21, 0.92);
+  border-color: rgba(216, 210, 104, 0.3);
+}
+
+.ticket-story-pop.theme-tamdo .story-pop-no {
+  color: #d8d268;
+}
+
 /* Thẻ chưa có nội dung: thẻ xám lì dịu mắt */
 /* Thẻ chưa có nội dung: xám than lì đồng bộ tông tối trầm */
 .ticket-card.is-blank {
@@ -1149,6 +1167,106 @@
     border-top-color: rgba(224, 218, 238, 0.22);
   }
 
+  /* Chủ đề Thẻ 06 (Hoài Du Ký): Kết (nâu sơn mài trầm & đỏ tro tàn) */
+  .ticket-card.theme-ket {
+    background: linear-gradient(180deg, #271d19 0%, #191311 66%, #110d0b 100%);
+    color: #efeae6;
+  }
+
+  .ticket-card.theme-ket .ticket-art {
+    background: #1d1512;
+  }
+
+  .ticket-card.theme-ket .ticket-art::after {
+    background: linear-gradient(to top, #271d19 0%, transparent 40%);
+  }
+
+  .ticket-card.theme-ket .ticket-stamp {
+    color: #b97c70;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.8));
+  }
+
+  .ticket-card.theme-ket .ticket-img {
+    object-position: 36% 36%;
+  }
+
+  .ticket-card.theme-ket .stub-img {
+    object-position: 38% 38%;
+  }
+
+  .ticket-card.theme-ket .stub-arch {
+    color: #ae7266;
+  }
+
+  .ticket-card.theme-ket .ticket-sub,
+  .ticket-card.theme-ket .ticket-note,
+  .ticket-card.theme-ket .stub-ref {
+    color: rgba(236, 226, 222, 0.72);
+  }
+
+  .ticket-card.theme-ket .stub-footer {
+    color: #ece2dd;
+  }
+
+  .ticket-card.theme-ket .ticket-qr,
+  .ticket-card.theme-ket .ticket-barcode {
+    color: rgba(236, 226, 222, 0.84);
+  }
+
+  .ticket-card.theme-ket .ticket-tear {
+    border-top-color: rgba(232, 218, 212, 0.2);
+  }
+
+  /* Chủ đề Thẻ 03 (Lai Chương Hiên): Tam Đồ (xanh lá suối nắng & vàng lục y) */
+  .ticket-card.theme-tamdo {
+    background: linear-gradient(180deg, #27341e 0%, #1b2415 66%, #131a0f 100%);
+    color: #f1f4e6;
+  }
+
+  .ticket-card.theme-tamdo .ticket-art {
+    background: #8aa35a;
+  }
+
+  .ticket-card.theme-tamdo .ticket-art::after {
+    background: linear-gradient(to top, #27341e 0%, transparent 40%);
+  }
+
+  .ticket-card.theme-tamdo .ticket-stamp {
+    color: #d8d268;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+  }
+
+  .ticket-card.theme-tamdo .ticket-img {
+    object-position: center 56%;
+  }
+
+  .ticket-card.theme-tamdo .stub-img {
+    object-position: center 62%;
+  }
+
+  .ticket-card.theme-tamdo .stub-arch {
+    color: #cfc85e;
+  }
+
+  .ticket-card.theme-tamdo .ticket-sub,
+  .ticket-card.theme-tamdo .ticket-note,
+  .ticket-card.theme-tamdo .stub-ref {
+    color: rgba(234, 240, 218, 0.74);
+  }
+
+  .ticket-card.theme-tamdo .stub-footer {
+    color: #ebf0dc;
+  }
+
+  .ticket-card.theme-tamdo .ticket-qr,
+  .ticket-card.theme-tamdo .ticket-barcode {
+    color: rgba(234, 240, 218, 0.85);
+  }
+
+  .ticket-card.theme-tamdo .ticket-tear {
+    border-top-color: rgba(228, 238, 206, 0.22);
+  }
+
   /* Phần trên của vé (66%) */
   .ticket-top {
     height: 66%;
@@ -1367,18 +1485,6 @@
       bottom: 16px;
       width: min(320px, calc(100vw - 32px));
       transform: translate3d(-50%, 0, 0);
-    }
-
-    .story-modal {
-      grid-template-columns: 1fr;
-      grid-template-rows: 220px minmax(0, 1fr);
-      height: 88vh;
-      max-height: 88vh;
-    }
-
-    .story-modal-art {
-      min-height: 0;
-      height: 220px;
     }
   }
 
@@ -1661,4 +1767,119 @@
     object-position: 52% 24%;
     transform: scale(1.12);
     transform-origin: 52% 24%;
+  }
+
+  .story-modal.theme-ket {
+    background: linear-gradient(180deg, #221916 0%, #110d0b 100%);
+    border-color: rgba(185, 124, 112, 0.28);
+  }
+  .story-modal.theme-ket .story-modal-section { color: #b97c70; }
+  .story-modal.theme-ket .story-modal-img {
+    object-position: 36% 34%;
+  }
+
+  .story-modal.theme-tamdo {
+    background: linear-gradient(180deg, #212c19 0%, #131a0f 100%);
+    border-color: rgba(216, 210, 104, 0.28);
+  }
+  .story-modal.theme-tamdo .story-modal-section { color: #d8d268; }
+  .story-modal.theme-tamdo .story-modal-img {
+    object-position: center 54%;
+  }
+
+  /* ===== Responsive hộp xem chi tiết cho mọi cỡ điện thoại & máy tính bảng ===== */
+  @media (max-width: 900px) {
+    .story-modal-backdrop {
+      padding: 14px;
+    }
+
+    .story-modal {
+      width: 100%;
+      max-width: 560px;
+      height: min(88dvh, 760px);
+      max-height: 88dvh;
+      grid-template-columns: 1fr;
+      grid-template-rows: clamp(170px, 28dvh, 240px) minmax(0, 1fr);
+      border-radius: 16px;
+    }
+
+    .story-modal-art {
+      min-height: 0;
+      height: 100%;
+    }
+
+    .story-modal-art-meta {
+      left: 14px;
+      right: 14px;
+      bottom: 10px;
+      gap: 10px;
+      font-size: 9px;
+      white-space: nowrap;
+    }
+
+    .story-modal-content {
+      padding: 16px 18px 18px;
+    }
+
+    .story-modal-top {
+      margin-bottom: 8px;
+    }
+
+    .story-modal-title {
+      font-size: 17px;
+    }
+
+    .story-modal-quote {
+      margin-top: 6px;
+      font-size: 11.5px;
+    }
+
+    .story-modal-rule {
+      margin: 12px 0;
+    }
+
+    .story-modal-scroll {
+      -webkit-overflow-scrolling: touch;
+      padding: 0 2px 24px 0;
+    }
+
+    .story-modal-body {
+      font-size: 13px;
+      line-height: 1.75;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .story-modal-backdrop {
+      padding: 10px;
+    }
+
+    .story-modal {
+      height: 90dvh;
+      max-height: 90dvh;
+      grid-template-rows: clamp(150px, 24dvh, 200px) minmax(0, 1fr);
+      border-radius: 14px;
+    }
+
+    .story-modal-content {
+      padding: 14px 16px 16px;
+    }
+
+    .story-modal-meta {
+      font-size: 9px;
+      letter-spacing: 0.14em;
+    }
+
+    .story-modal-title {
+      font-size: 16px;
+    }
+
+    .story-modal-body {
+      font-size: 12.8px;
+      line-height: 1.72;
+    }
+
+    .ticket-story-pop {
+      display: none;
+    }
   }

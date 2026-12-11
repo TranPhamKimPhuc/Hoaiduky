@@ -2,48 +2,282 @@
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(ellipse 70% 55% at 50% 48%, #0e1210 0%, #000000 72%);
+  background: url('/rel-bg.jpg') center / cover no-repeat;
+  filter: blur(5px) saturate(1.06) brightness(0.97);
+  transform: scale(1.05);
+  pointer-events: none;
+}
+
+.relationship-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 85% 80% at 65% 50%,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(198, 222, 240, 0.2) 100%
+  );
   pointer-events: none;
 }
 
 .rel-page {
+  --scroll-p: 0;
+  --pal-steel: #53768c;
+  --pal-coastal: #4b90a5;
+  --pal-cloud: #95b0bb;
+  --pal-mist: #a7adb2;
+  --pal-snow: #ced7e0;
+  flex: 1;
+  min-height: 200dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Sân khấu ghim căn giữa thoáng đãng, không chạm thanh nav hay mép dưới */
+.rel-hero {
+  position: sticky;
+  top: 56px;
+  height: calc(100dvh - 72px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 20px clamp(24px, 5.5vw, 84px) 28px;
+}
+
+/* Chữ chính "Duyên Phận" bên trái, tan mờ nhẹ khi cuộn xuống */
+.rel-hero-copy {
+  position: relative;
+  z-index: 4;
   flex: 1;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  padding-bottom: 48px;
+  padding-left: clamp(12px, 4vw, 64px);
+  padding-top: clamp(28px, 6dvh, 64px);
+  opacity: clamp(0, calc(1 - var(--scroll-p) * 1.2), 1);
+  filter: blur(calc(var(--scroll-p) * 8px));
+  transform: translate3d(0, calc(var(--scroll-p) * -32px), 0);
+  will-change: transform, opacity, filter;
 }
 
-.rel-coming {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  text-align: center;
+.rel-hero-copy::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 54%;
+  transform: translateY(-50%);
+  width: min(560px, 92%);
+  height: 210px;
+  background: radial-gradient(
+    ellipse 58% 55% at 46% 50%,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(255, 255, 255, 0.22) 48%,
+    rgba(255, 255, 255, 0) 76%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+.rel-hero-title {
+  margin: 0;
+  padding: 6px 14px 12px 2px;
+  font-family: 'Praise', cursive;
+  font-size: clamp(72px, 10.5vw, 148px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.02em;
+  background: linear-gradient(125deg, #37556b 0%, #46748c 48%, #53768c 78%, #6d95ab 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter:
+    drop-shadow(0 1px 1px rgba(255, 255, 255, 0.92))
+    drop-shadow(0 8px 20px rgba(55, 85, 107, 0.28));
   user-select: none;
 }
 
-.rel-eyebrow {
-  font-size: 10.5px;
-  font-weight: 400;
-  letter-spacing: 0.34em;
-  color: rgba(232, 236, 226, 0.42);
+/* Đàn chim bên trái: thu nhỏ đặt góc trên cùng trái, bay đi khi cuộn xuống */
+.rel-birds-left-flight {
+  position: absolute;
+  left: clamp(16px, 3.2vw, 48px);
+  top: clamp(8px, 2.5dvh, 26px);
+  width: clamp(160px, 20vw, 270px);
+  z-index: 6;
+  pointer-events: none;
+  user-select: none;
+  opacity: clamp(0, calc(1 - var(--scroll-p) * 1.25), 1);
+  transform:
+    translate3d(
+      calc(var(--scroll-p) * -220px),
+      calc(var(--scroll-p) * -140px),
+      0
+    )
+    scale(calc(1 + var(--scroll-p) * 0.16))
+    rotate(calc(var(--scroll-p) * 7deg));
+  will-change: transform, opacity;
 }
 
-.rel-rule {
-  width: 36px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(232, 236, 226, 0.35), transparent);
+.rel-birds-left-overlay {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 8px 14px rgba(24, 56, 118, 0.16));
+  animation: birdsSwayLeft 6.8s ease-in-out infinite;
 }
 
-.rel-title {
+@keyframes birdsSwayLeft {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-5px, -6px, 0) rotate(1.4deg);
+  }
+}
+
+/* 3 khung ảnh chữ nhật bo tròn so le nhau bên phải */
+.rel-frames {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: clamp(14px, 2.2dvh, 22px);
+}
+
+/* Đàn chim bên phải bay ngang phía trước 3 khung ảnh */
+.rel-birds-flight {
+  position: absolute;
+  inset: -26px -34px -22px -84px;
+  width: calc(100% + 118px);
+  height: calc(100% + 48px);
+  z-index: 6;
+  pointer-events: none;
+  user-select: none;
+  opacity: clamp(0, calc(1 - var(--scroll-p) * 1.25), 1);
+  transform:
+    translate3d(
+      calc(var(--scroll-p) * 340px),
+      calc(var(--scroll-p) * -240px),
+      0
+    )
+    scale(calc(1 + var(--scroll-p) * 0.2))
+    rotate(calc(var(--scroll-p) * -8deg));
+  will-change: transform, opacity;
+}
+
+.rel-birds-overlay {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 8px 14px rgba(32, 64, 114, 0.18));
+  animation: birdsSwayRight 6.2s ease-in-out infinite;
+}
+
+@keyframes birdsSwayRight {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(5px, -6px, 0) rotate(-1.5deg);
+  }
+}
+
+/* Khung ảnh cân theo chiều cao màn hình để luôn gọn trọn 3 khung */
+.rel-frame {
+  position: relative;
   margin: 0;
-  font-family: 'Saira Extra Condensed', 'Be Vietnam Pro', sans-serif;
-  font-size: clamp(44px, 6vw, 68px);
-  font-weight: 400;
-  letter-spacing: 0.24em;
-  text-indent: 0.24em;
-  color: rgba(242, 245, 236, 0.9);
-  line-height: 1.05;
+  height: clamp(132px, 23.5dvh, 196px);
+  aspect-ratio: 16 / 10;
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.34);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  box-shadow:
+    0 16px 36px rgba(42, 68, 94, 0.18),
+    0 3px 10px rgba(42, 68, 94, 0.08);
+  opacity: clamp(0, calc(1 - var(--scroll-p) * 1.15), 1);
+  filter: blur(calc(var(--scroll-p) * 10px));
+  transform:
+    translate3d(0, calc(var(--scroll-p) * -24px), 0)
+    scale(calc(1 - var(--scroll-p) * 0.04));
+  will-change: transform, opacity, filter;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.rel-frame:hover {
+  border-color: rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 22px 44px rgba(42, 68, 94, 0.25),
+    0 5px 14px rgba(42, 68, 94, 0.12);
+}
+
+/* Xếp so le nhịp nhàng: khung 1 & 3 thụt nhẹ sang trái, khung 2 sát phải */
+.rel-frame-1,
+.rel-frame-3 {
+  margin-right: clamp(32px, 4.8vw, 68px);
+}
+
+.rel-frame-2 {
+  margin-right: 0;
+}
+
+.rel-frame-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Phóng rất nhẹ ảnh 1 để vừa vặn gọn viền trắng ngoài khung tranh */
+.rel-frame-1 .rel-frame-img {
+  transform: scale(1.07);
+}
+
+.rel-frame-1:hover .rel-frame-img {
+  transform: scale(1.1);
+}
+
+.rel-frame:hover .rel-frame-img {
+  transform: scale(1.03);
+}
+
+@media (max-width: 720px) {
+  .rel-hero {
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    padding: 16px 12px 24px;
+  }
+
+  .rel-hero-copy {
+    flex: 0 0 auto;
+    align-items: center;
+    padding: 24px 0 0;
+  }
+
+  .rel-hero-title {
+    font-size: clamp(54px, 14vw, 84px);
+  }
+
+  .rel-birds-left-flight {
+    left: 10px;
+    top: 8px;
+    width: 38vw;
+  }
+
+  .rel-frame {
+    height: clamp(118px, 21dvh, 160px);
+  }
+
+  .rel-frame-1,
+  .rel-frame-3 {
+    margin-right: 22px;
+  }
 }
