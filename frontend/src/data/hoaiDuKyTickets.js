@@ -69,8 +69,7 @@ export const TICKET_SECTIONS = [
         title: 'Kết',
         subtitle: '11.12.2026',
         note: '"Mệnh hữu hậu bạc, phúc hữu hữu vô. Kim nhật ngô nhị giả giai thường."',
-        story:
-          'Mọi chuyện lẽ ra ta đã sớm nhận ra, chỉ là lòng còn cố chấp, không chịu thừa nhận.\n\nHôm nay ta mừng cho mình, vì đã có phúc được ở bên chàng. Nhưng ta cũng đau, vì phúc ấy mỏng quá.\n\nThôi vậy. Nóng lạnh trong lòng, mình tự biết. Đoạn tình này của ta và chàng chỉ đi cùng nhau được vài ngày. Chuyện xấu của ta, chàng đều rõ. Chuyện xấu của chàng, ta cũng đều tường. Đã biết nhau đến thế rồi, sau này gặp lại, đừng nhận nhau thì hơn.\n\nChúc chàng sớm tìm được duyên lành.',
+        story: '...',
         stubFooter: 'KẾT 11.12.2026',
         image: '/ticket-15.jpg',
         theme: 'theme-ket',
