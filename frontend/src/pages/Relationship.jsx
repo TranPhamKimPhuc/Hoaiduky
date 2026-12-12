@@ -381,6 +381,11 @@ export default function Relationship() {
                       src={selectedLetter.postcardImage}
                       alt={selectedLetter.name || ''}
                       className="pc-front-img"
+                      style={
+                        selectedLetter.postcardPosition
+                          ? { objectPosition: selectedLetter.postcardPosition }
+                          : undefined
+                      }
                     />
                   ) : (
                     <div className="pc-front-blank">
