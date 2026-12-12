@@ -8,6 +8,8 @@ import ProjectDetail from './pages/ProjectDetail.jsx';
 import Spotify from './pages/Spotify.jsx';
 import HoaiDuKy from './pages/HoaiDuKy.jsx';
 import Relationship from './pages/Relationship.jsx';
+import LuyenViet from './pages/LuyenViet.jsx';
+import Lab from './pages/Lab.jsx';
 
 export default function App() {
   return (
@@ -22,6 +24,8 @@ export default function App() {
           <Route path="/spotify" element={<Spotify />} />
           <Route path="/hoai-du-ky" element={<HoaiDuKy />} />
           <Route path="/relationship" element={<Relationship />} />
+          <Route path="/luyen-viet" element={<LuyenViet />} />
+          <Route path="/lab" element={<Lab />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

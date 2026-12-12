@@ -24,6 +24,16 @@ const APPS = [
     to: '/relationship',
     objectPosition: 'center 28%',
   },
+  {
+    name: 'WRITING',
+    icon: '/icon-luyen-viet.jpg',
+    to: '/luyen-viet',
+  },
+  {
+    name: 'LAB',
+    icon: '/icon-lab.jpg',
+    to: '/lab',
+  },
 ];
 
 export default function Dashboard() {
