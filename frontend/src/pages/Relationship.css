@@ -821,6 +821,8 @@
   );
   --foil-glow: rgba(212, 174, 92, 0.34);
   --foil-ink: #9c742b;
+  --glitter-core: rgba(246, 250, 255, 0.62);
+  --glitter-tint: rgba(212, 224, 238, 0.28);
   position: relative;
   display: flex;
   align-items: center;
@@ -840,6 +842,8 @@
   );
   --foil-glow: rgba(182, 200, 218, 0.42);
   --foil-ink: #647b90;
+  --glitter-core: rgba(246, 250, 255, 0.62);
+  --glitter-tint: rgba(212, 224, 238, 0.28);
 }
 
 @keyframes spotlightZoom {
@@ -964,18 +968,19 @@
   border-radius: 999px 999px 2px 2px;
 }
 
-/* Chữ ký trên con tem dùng font Ballet cỡ lớn, màu đen, vắt nhẹ qua mép dưới ảnh tem */
+/* Chữ ký trên con tem dùng font Ballet, màu đen, nằm gọn 1 hàng và vắt nhẹ qua mép dưới ảnh tem */
 .stamp-signature {
   position: relative;
   z-index: 4;
   font-family: 'Ballet', cursive;
   font-optical-sizing: auto;
-  font-size: clamp(46px, 5.2vw, 62px);
+  font-size: clamp(32px, 3.6vw, 44px);
   font-weight: 400;
-  line-height: 0.86;
+  line-height: 0.9;
+  white-space: nowrap;
   color: #111111;
-  margin-top: -26px;
-  padding: 0 8px 4px;
+  margin-top: -20px;
+  padding: 0 6px 4px;
   transform: rotate(-5deg);
   text-shadow: 0 1px 6px rgba(255, 255, 255, 0.55);
   user-select: none;
@@ -997,6 +1002,10 @@
   height: 100%;
   transform-style: preserve-3d;
   transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.postcard-scene:hover:not(.is-flipped) .postcard-3d {
+  transform: translateY(-3px) rotateX(1.6deg) rotateY(-1.6deg);
 }
 
 .postcard-scene.is-flipped .postcard-3d {
@@ -1047,6 +1056,124 @@
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+/* Lớp nhũ kim tuyến bạc trong suốt mờ nhẹ bám theo ảnh postcard */
+.pc-glitter-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.36;
+  filter: blur(0.35px);
+  background-image:
+    radial-gradient(circle at 14% 22%, var(--glitter-core) 0, var(--glitter-tint) 1px, transparent 2.6px),
+    radial-gradient(circle at 68% 18%, var(--glitter-core) 0, var(--glitter-tint) 0.85px, transparent 2.3px),
+    radial-gradient(circle at 38% 64%, var(--glitter-core) 0, var(--glitter-tint) 1.05px, transparent 2.8px),
+    radial-gradient(circle at 82% 72%, var(--glitter-core) 0, var(--glitter-tint) 0.9px, transparent 2.4px),
+    radial-gradient(circle at 24% 84%, var(--glitter-core) 0, var(--glitter-tint) 0.8px, transparent 2.1px),
+    radial-gradient(circle at 56% 42%, var(--glitter-core) 0, var(--glitter-tint) 0.9px, transparent 2.3px),
+    linear-gradient(
+      128deg,
+      rgba(232, 240, 248, 0) 20%,
+      rgba(226, 236, 246, 0.14) 44%,
+      rgba(232, 240, 248, 0) 64%,
+      rgba(226, 236, 246, 0.1) 82%,
+      rgba(232, 240, 248, 0) 96%
+    );
+  background-size:
+    78px 78px,
+    102px 102px,
+    120px 120px,
+    90px 90px,
+    66px 66px,
+    136px 136px,
+    220% 220%;
+  background-position:
+    0 0,
+    18px 26px,
+    42px 12px,
+    10px 44px,
+    30px 18px,
+    54px 36px,
+    0% 50%;
+  animation: pcGlitterShimmer 11s ease-in-out infinite;
+  transition: opacity 0.6s ease;
+}
+
+.pc-glitter-layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+  opacity: 0.24;
+  background-image:
+    radial-gradient(circle at 28% 32%, rgba(244, 248, 255, 0.72) 0, transparent 1.8px),
+    radial-gradient(circle at 74% 48%, rgba(244, 248, 255, 0.65) 0, transparent 1.6px),
+    radial-gradient(circle at 46% 78%, rgba(244, 248, 255, 0.7) 0, transparent 1.9px),
+    radial-gradient(circle at 88% 24%, rgba(244, 248, 255, 0.62) 0, transparent 1.5px);
+  background-size: 96px 96px, 128px 128px, 82px 82px, 112px 112px;
+  animation: pcGlitterTwinkle 6s ease-in-out infinite alternate;
+}
+
+.postcard-scene:hover .pc-glitter-layer {
+  opacity: 0.54;
+}
+
+@keyframes pcGlitterShimmer {
+  0%, 100% {
+    background-position:
+      0 0,
+      18px 26px,
+      42px 12px,
+      10px 44px,
+      30px 18px,
+      54px 36px,
+      0% 50%;
+  }
+  50% {
+    background-position:
+      6px -4px,
+      22px 20px,
+      36px 18px,
+      14px 38px,
+      26px 24px,
+      48px 30px,
+      100% 50%;
+  }
+}
+
+@keyframes pcGlitterTwinkle {
+  0% { opacity: 0.14; }
+  50% { opacity: 0.34; }
+  100% { opacity: 0.18; }
+}
+
+/* Hiệu ứng mặt kính mờ nhẹ trượt qua khi di chuột vào postcard */
+.pc-glass-sheen {
+  position: absolute;
+  inset: -12% -40%;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    rgba(242, 247, 255, 0) 35%,
+    rgba(242, 247, 255, 0.05) 43%,
+    rgba(248, 251, 255, 0.24) 49%,
+    rgba(232, 240, 250, 0.09) 53%,
+    rgba(248, 251, 255, 0.14) 55.5%,
+    rgba(242, 247, 255, 0) 63%
+  );
+  transform: translate3d(-72%, 0, 0);
+  opacity: 0;
+  transition: transform 0s linear 0.25s, opacity 0.35s ease;
+}
+
+.postcard-scene:hover:not(.is-flipped) .pc-glass-sheen {
+  transform: translate3d(72%, 0, 0);
+  opacity: 1;
+  transition: transform 2.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.4s ease;
 }
 
 .pc-front-blank {
@@ -1141,8 +1268,9 @@
   align-self: flex-end;
   font-family: 'Ballet', cursive;
   font-optical-sizing: auto;
-  font-size: 36px;
+  font-size: 34px;
   line-height: 1;
+  white-space: nowrap;
   color: #111111;
   margin-top: auto;
 }
@@ -1191,7 +1319,7 @@
 .pc-addr-lines {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 9px;
   margin-top: auto;
 }
 
@@ -1199,7 +1327,7 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding-bottom: 6px;
+  padding-bottom: 5px;
   border-bottom: 1px dashed rgba(83, 118, 140, 0.28);
 }
 
@@ -1214,6 +1342,28 @@
   font-size: 12.5px;
   font-weight: 500;
   color: #2f495e;
+}
+
+.pc-addr-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  color: var(--pal-coastal);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(75, 144, 165, 0.35);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.pc-addr-link:hover {
+  color: #274a66;
+  border-bottom-color: #274a66;
+}
+
+.pc-addr-link-arrow {
+  font-size: 10.5px;
+  line-height: 1;
+  opacity: 0.8;
 }
 
 /* =========================================================
@@ -1469,20 +1619,20 @@
   }
 
   .pc-addr-lines {
-    gap: 6px;
+    gap: 4px;
   }
 
   .pc-addr-row {
     gap: 1px;
-    padding-bottom: 4px;
+    padding-bottom: 3px;
   }
 
   .pc-addr-lbl {
-    font-size: 7px;
+    font-size: 6.8px;
   }
 
   .pc-addr-val {
-    font-size: 10.5px;
+    font-size: 10px;
   }
 
   .folio-arrow {

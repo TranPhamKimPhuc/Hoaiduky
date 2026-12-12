@@ -1,3 +1,5 @@
+const DEFAULT_LINER_IMAGE = '/rel-liner-default.jpg';
+
 const createLetter = (id, overrides = {}) => ({
   id,
   code: String(id).padStart(2, '0'),
@@ -5,21 +7,44 @@ const createLetter = (id, overrides = {}) => ({
   alias: '',
   branch: '',
   relation: '',
+  contactName: '',
+  contactUrl: '',
   quote: '',
   note: '',
   signature: 'text',
   stampImage: '',
   postcardImage: '',
-  linerImage: '',
+  linerImage: DEFAULT_LINER_IMAGE,
   ...overrides,
 });
 
 export const RELATIONSHIP_LETTERS = [
-  createLetter(1, { linerImage: '/rel-letter-1.jpg' }),
+  createLetter(1),
   createLetter(2, {
+    name: 'Trầm Nguyệt Diêu Trác',
+    alias: 'Bố nuôi Trác',
+    branch: 'Trầm Nguyệt Gia',
+    relation: 'Cha con nuôi',
+    contactName: 'Khuẫn Trác',
+    contactUrl: 'https://www.facebook.com/profile.php?id=61596263424643',
+    note: 'Bố đỡ đầu của tôi.',
+    signature: 'Diêu Trác',
     postcardImage: '/rel-postcard-2.jpg',
     postcardPosition: 'center 24%',
     stampImage: '/rel-stamp-2.jpg',
   }),
-  ...Array.from({ length: 33 }, (_, i) => createLetter(i + 3)),
+  createLetter(3, {
+    name: 'Thịnh Điếu Thiển Ly',
+    alias: 'Bố nhỏ Ly',
+    branch: 'Vũ Hiên',
+    relation: 'Cha Con',
+    contactName: 'Thịnh Điếu Thiển Ly',
+    contactUrl: 'https://www.facebook.com/profile.php?id=61594548627012',
+    note: 'Bố Ly khen con thông minh đi.',
+    signature: 'Điêu',
+    postcardImage: '/rel-postcard-3.jpg',
+    postcardPosition: 'center 36%',
+    stampImage: '/rel-stamp-3.jpg',
+  }),
+  ...Array.from({ length: 32 }, (_, i) => createLetter(i + 4)),
 ];

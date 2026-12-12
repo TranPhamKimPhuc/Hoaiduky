@@ -395,6 +395,8 @@ export default function Relationship() {
                       </strong>
                     </div>
                   )}
+                  <span className="pc-glitter-layer" aria-hidden="true" />
+                  <span className="pc-glass-sheen" aria-hidden="true" />
                   <span className="pc-front-badge">NO.{selectedLetter.code}</span>
                 </div>
 
@@ -439,6 +441,23 @@ export default function Relationship() {
                       <div className="pc-addr-row">
                         <span className="pc-addr-lbl">Duyên phận</span>
                         <span className="pc-addr-val">{selectedLetter.relation || '—'}</span>
+                      </div>
+                      <div className="pc-addr-row">
+                        <span className="pc-addr-lbl">Liên hệ</span>
+                        {selectedLetter.contactUrl ? (
+                          <a
+                            href={selectedLetter.contactUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="pc-addr-val pc-addr-link"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            {selectedLetter.contactName || selectedLetter.contactUrl}
+                            <span className="pc-addr-link-arrow" aria-hidden="true">↗</span>
+                          </a>
+                        ) : (
+                          <span className="pc-addr-val">{selectedLetter.contactName || '—'}</span>
+                        )}
                       </div>
                     </div>
                   </div>
