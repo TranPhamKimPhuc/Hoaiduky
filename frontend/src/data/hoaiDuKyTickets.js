@@ -86,7 +86,20 @@ export const TICKET_SECTIONS = [
         image: '/ticket-17.jpg',
         theme: 'theme-bi',
       },
-      { id: 18, ref: 'HDK-08-2026', title: '', subtitle: '', note: '', story: '', image: '' },
+      {
+        id: 18,
+        ref: 'HDK-1312-2026',
+        title: 'Phòng Môn',
+        subtitle: '13.12.2026',
+        note: '"Kim nhật khấu môn tái thứ, minh triêu quỵ bái từ quân."',
+        story:
+          '**Nếu ba ngày chẳng thấy ta, cứ chặn ta đi.**\n\nTrời nắng gắt, hôm nay ta đi tìm thúc phụ. Người bảo ta rằng chuyện người kia nói trước đây, tin được mấy phần. Ta biện luận cùng phụ thân, và ta nhận ra rằng chính mình nói ra cũng chẳng tin nổi loại suy luận ấy.\n\nKhéo thật, vì hôm nay ta đã đến gõ cửa phòng lần thứ hai mà vẫn chưa có hồi đáp. Ta nghĩ rằng hôm qua gõ cửa phòng người là để trả tình nghĩa người dành cho ta, hôm nay gõ cửa là để từ biệt người đã chăm sóc ta, ngày mai gõ cửa là để cáo biệt quân, xin bái người mà đi. Hôm nay ta đã đến rồi, ngồi nơi cửa đợi người.\n\nThật lòng mà nói, giờ đây trong lòng, những lời ta nói khi trước quả là đang giết chính mình, còn hơn cả lời người từng nói với ta, cứ chậm rãi như thế mà gặm nhấm trong tâm. Ta dựa vào cửa, đợi người mở cửa mà ôm ta.\n\nNgày mai, ta quỳ bái người. Sau này, ta cũng chẳng cần chặn người làm gì nữa. Người và ta, duyên hết phận tận. Thân ta làm giấy, mực đã viết lên rồi thì xem như đã hằn, thôi vậy.\n\nSớm mong người.',
+        stubFooter: 'PHÒNG MÔN 13.12.2026',
+        image: '/ticket-18.png',
+        theme: 'theme-phongmon',
+      },
+      { id: 33, ref: 'HDK-09-2026', title: '', subtitle: '', note: '', story: '', image: '' },
+      { id: 34, ref: 'HDK-10-2026', title: '', subtitle: '', note: '', story: '', image: '' },
     ],
   },
   {

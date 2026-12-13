@@ -38,6 +38,17 @@ const ChevronIcon = ({ dir }) => (
   </svg>
 );
 
+const renderStoryText = (text) => {
+  if (!text) return null;
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, idx) =>
+    part.startsWith('**') && part.endsWith('**') ? (
+      <strong key={idx} className="story-bold">{part.slice(2, -2)}</strong>
+    ) : (
+      part
+    )
+  );
+};
+
 export default function HoaiDuKy() {
   const rowRefs = useRef({});
   const dragRef = useRef(null);
@@ -243,7 +254,7 @@ export default function HoaiDuKy() {
           </div>
           <h4 className="story-pop-title">{hovered.ticket.title}</h4>
           <div className="story-pop-rule" />
-          <p className="story-pop-body">{hovered.ticket.story}</p>
+          <p className="story-pop-body">{renderStoryText(hovered.ticket.story)}</p>
           {hovered.ticket.note && (
             <p className="story-pop-quote">{hovered.ticket.note}</p>
           )}
@@ -304,7 +315,7 @@ export default function HoaiDuKy() {
               <div className="story-modal-rule" />
 
               <div className="story-modal-scroll">
-                <p className="story-modal-body">{selected.ticket.story}</p>
+                <p className="story-modal-body">{renderStoryText(selected.ticket.story)}</p>
               </div>
             </div>
           </div>

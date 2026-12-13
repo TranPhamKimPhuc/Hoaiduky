@@ -49,20 +49,27 @@ export default function Dashboard() {
         ))}
       </aside>
 
-      <section className="ipad-apps" aria-label="Ứng dụng">
-        {APPS.map((app) => (
-          <Link key={app.name} to={app.to} className="ipad-app-tile">
-            <span className={`ipad-app-icon ${app.padded ? 'is-padded' : ''}`}>
-              <img
-                src={app.icon}
-                alt={app.name}
-                style={app.objectPosition ? { objectPosition: app.objectPosition } : undefined}
-              />
-            </span>
-            <span className="ipad-app-label">{app.name}</span>
-          </Link>
-        ))}
-      </section>
+      <div className="right-stage">
+        <section className="ipad-apps" aria-label="Ứng dụng">
+          {APPS.map((app) => (
+            <Link key={app.name} to={app.to} className="ipad-app-tile">
+              <span className={`ipad-app-icon ${app.padded ? 'is-padded' : ''}`}>
+                <img
+                  src={app.icon}
+                  alt={app.name}
+                  style={app.objectPosition ? { objectPosition: app.objectPosition } : undefined}
+                />
+              </span>
+              <span className="ipad-app-label">{app.name}</span>
+            </Link>
+          ))}
+        </section>
+
+        <figure className="photo-frame frame-under-apps">
+          <img src="/frame-3.jpg" alt="Liên · Đầm sen" className="photo-img" />
+          <div className="photo-vignette" />
+        </figure>
+      </div>
     </div>
   );
 }

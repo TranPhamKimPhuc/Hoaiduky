@@ -398,6 +398,15 @@
   color: #c4c2a8;
 }
 
+.ticket-story-pop.theme-phongmon {
+  background: rgba(20, 20, 21, 0.94);
+  border-color: rgba(212, 212, 208, 0.28);
+}
+
+.ticket-story-pop.theme-phongmon .story-pop-no {
+  color: #d4d4d0;
+}
+
 /* Thẻ chưa có nội dung: thẻ xám lì dịu mắt */
 /* Thẻ chưa có nội dung: xám than lì đồng bộ tông tối trầm */
 .ticket-card.is-blank {
@@ -1326,6 +1335,56 @@
     border-top-color: rgba(224, 222, 206, 0.2);
   }
 
+  /* Chủ đề Thẻ 08 (Hoài Du Ký): Phòng Môn (mực đen giấy trắng trầm mặc) */
+  .ticket-card.theme-phongmon {
+    background: linear-gradient(180deg, #1d1d1f 0%, #131315 66%, #0c0c0d 100%);
+    color: #f0f0ee;
+  }
+
+  .ticket-card.theme-phongmon .ticket-art {
+    background: #f8f8f7;
+  }
+
+  .ticket-card.theme-phongmon .ticket-art::after {
+    background: linear-gradient(to top, #1d1d1f 0%, transparent 40%);
+  }
+
+  .ticket-card.theme-phongmon .ticket-stamp {
+    color: #464648;
+    filter: drop-shadow(0 1px 4px rgba(255, 255, 255, 0.6));
+  }
+
+  .ticket-card.theme-phongmon .ticket-img {
+    object-position: center 76%;
+  }
+
+  .ticket-card.theme-phongmon .stub-img {
+    object-position: center 72%;
+  }
+
+  .ticket-card.theme-phongmon .stub-arch {
+    color: #b8b8b4;
+  }
+
+  .ticket-card.theme-phongmon .ticket-sub,
+  .ticket-card.theme-phongmon .ticket-note,
+  .ticket-card.theme-phongmon .stub-ref {
+    color: rgba(232, 232, 228, 0.72);
+  }
+
+  .ticket-card.theme-phongmon .stub-footer {
+    color: #eaeae6;
+  }
+
+  .ticket-card.theme-phongmon .ticket-qr,
+  .ticket-card.theme-phongmon .ticket-barcode {
+    color: rgba(232, 232, 228, 0.84);
+  }
+
+  .ticket-card.theme-phongmon .ticket-tear {
+    border-top-color: rgba(224, 224, 220, 0.2);
+  }
+
   /* Phần trên của vé (66%) */
   .ticket-top {
     height: 66%;
@@ -1722,6 +1781,11 @@
     white-space: pre-line;
   }
 
+  .story-bold {
+    font-weight: 600;
+    color: #ffffff;
+  }
+
   /* Đồng bộ màu hộp xem đầy đủ theo từng thẻ */
   .story-modal.theme-nhapcu {
     background: linear-gradient(180deg, #212a1c 0%, #151b12 100%);
@@ -1853,6 +1917,18 @@
   .story-modal.theme-bi .story-modal-section { color: #c4c2a8; }
   .story-modal.theme-bi .story-modal-img {
     object-position: center 32%;
+  }
+
+  .story-modal.theme-phongmon {
+    background: linear-gradient(180deg, #1b1b1d 0%, #0f0f10 100%);
+    border-color: rgba(212, 212, 208, 0.26);
+  }
+  .story-modal.theme-phongmon .story-modal-section { color: #d4d4d0; }
+  .story-modal.theme-phongmon .story-modal-art {
+    background: #f8f8f7;
+  }
+  .story-modal.theme-phongmon .story-modal-img {
+    object-position: center 74%;
   }
 
   /* ===== Responsive hộp xem chi tiết cho mọi cỡ điện thoại & máy tính bảng ===== */
