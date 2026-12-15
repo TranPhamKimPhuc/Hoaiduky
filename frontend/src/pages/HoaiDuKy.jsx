@@ -168,10 +168,17 @@ export default function HoaiDuKy() {
             onMouseDown={(e) => onRowMouseDown(section.key, e)}
             onScroll={() => setHovered(null)}
           >
-            {section.tickets.map((ticket, idx) => {
-              const hasContent = Boolean(ticket.title || ticket.note || ticket.image);
-              const num = String(idx + 1).padStart(2, '0');
-              return (
+            {(() => {
+              const indexed = section.tickets.map((ticket, idx) => ({
+                ticket,
+                hasContent: Boolean(ticket.title || ticket.note || ticket.image),
+                num: String(idx + 1).padStart(2, '0'),
+              }));
+              const ordered = [
+                ...indexed.filter((item) => item.hasContent).reverse(),
+                ...indexed.filter((item) => !item.hasContent),
+              ];
+              return ordered.map(({ ticket, hasContent, num }) => (
                 <div
                   key={ticket.id}
                   className="ticket-slot"
@@ -234,8 +241,8 @@ export default function HoaiDuKy() {
                     </div>
                   </article>
                 </div>
-              );
-            })}
+              ));
+            })()}
           </section>
         </div>
       ))}

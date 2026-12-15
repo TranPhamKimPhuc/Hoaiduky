@@ -407,6 +407,24 @@
   color: #d4d4d0;
 }
 
+.ticket-story-pop.theme-nhuan {
+  background: rgba(20, 26, 34, 0.92);
+  border-color: rgba(169, 191, 212, 0.3);
+}
+
+.ticket-story-pop.theme-nhuan .story-pop-no {
+  color: #a9bfd4;
+}
+
+.ticket-story-pop.theme-tang {
+  background: rgba(28, 21, 18, 0.94);
+  border-color: rgba(206, 146, 134, 0.3);
+}
+
+.ticket-story-pop.theme-tang .story-pop-no {
+  color: #ce9286;
+}
+
 /* Thẻ chưa có nội dung: thẻ xám lì dịu mắt */
 /* Thẻ chưa có nội dung: xám than lì đồng bộ tông tối trầm */
 .ticket-card.is-blank {
@@ -1385,6 +1403,106 @@
     border-top-color: rgba(224, 224, 220, 0.2);
   }
 
+  /* Chủ đề Thẻ 09 (Hoài Du Ký): Nhuận (sương tuyết lam bạc & mặc trầm) */
+  .ticket-card.theme-nhuan {
+    background: linear-gradient(180deg, #1d242e 0%, #141921 66%, #0d1117 100%);
+    color: #ecf2f7;
+  }
+
+  .ticket-card.theme-nhuan .ticket-art {
+    background: #cfd7df;
+  }
+
+  .ticket-card.theme-nhuan .ticket-art::after {
+    background: linear-gradient(to top, #1d242e 0%, transparent 40%);
+  }
+
+  .ticket-card.theme-nhuan .ticket-stamp {
+    color: #a9bfd4;
+    filter: drop-shadow(0 2px 6px rgba(13, 17, 23, 0.65));
+  }
+
+  .ticket-card.theme-nhuan .ticket-img {
+    object-position: center 56%;
+  }
+
+  .ticket-card.theme-nhuan .stub-img {
+    object-position: center 54%;
+  }
+
+  .ticket-card.theme-nhuan .stub-arch {
+    color: #9cb3c9;
+  }
+
+  .ticket-card.theme-nhuan .ticket-sub,
+  .ticket-card.theme-nhuan .ticket-note,
+  .ticket-card.theme-nhuan .stub-ref {
+    color: rgba(222, 232, 242, 0.74);
+  }
+
+  .ticket-card.theme-nhuan .stub-footer {
+    color: #e4edf5;
+  }
+
+  .ticket-card.theme-nhuan .ticket-qr,
+  .ticket-card.theme-nhuan .ticket-barcode {
+    color: rgba(222, 232, 242, 0.85);
+  }
+
+  .ticket-card.theme-nhuan .ticket-tear {
+    border-top-color: rgba(206, 222, 238, 0.2);
+  }
+
+  /* Chủ đề Thẻ 03 (Trầm Nguyệt Gia): Tang (gỗ đàn hương trầm & đèn chu sa) */
+  .ticket-card.theme-tang {
+    background: linear-gradient(180deg, #271d19 0%, #19120f 66%, #110c0a 100%);
+    color: #f0ebe6;
+  }
+
+  .ticket-card.theme-tang .ticket-art {
+    background: #1f1714;
+  }
+
+  .ticket-card.theme-tang .ticket-art::after {
+    background: linear-gradient(to top, #271d19 0%, transparent 40%);
+  }
+
+  .ticket-card.theme-tang .ticket-stamp {
+    color: #ce9286;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.78));
+  }
+
+  .ticket-card.theme-tang .ticket-img {
+    object-position: center 48%;
+  }
+
+  .ticket-card.theme-tang .stub-img {
+    object-position: center 46%;
+  }
+
+  .ticket-card.theme-tang .stub-arch {
+    color: #c2867a;
+  }
+
+  .ticket-card.theme-tang .ticket-sub,
+  .ticket-card.theme-tang .ticket-note,
+  .ticket-card.theme-tang .stub-ref {
+    color: rgba(236, 226, 220, 0.74);
+  }
+
+  .ticket-card.theme-tang .stub-footer {
+    color: #ede4de;
+  }
+
+  .ticket-card.theme-tang .ticket-qr,
+  .ticket-card.theme-tang .ticket-barcode {
+    color: rgba(236, 226, 220, 0.84);
+  }
+
+  .ticket-card.theme-tang .ticket-tear {
+    border-top-color: rgba(230, 214, 206, 0.2);
+  }
+
   /* Phần trên của vé (66%) */
   .ticket-top {
     height: 66%;
@@ -1929,6 +2047,24 @@
   }
   .story-modal.theme-phongmon .story-modal-img {
     object-position: center 74%;
+  }
+
+  .story-modal.theme-nhuan {
+    background: linear-gradient(180deg, #1b222b 0%, #0f1319 100%);
+    border-color: rgba(169, 191, 212, 0.28);
+  }
+  .story-modal.theme-nhuan .story-modal-section { color: #a9bfd4; }
+  .story-modal.theme-nhuan .story-modal-img {
+    object-position: center 56%;
+  }
+
+  .story-modal.theme-tang {
+    background: linear-gradient(180deg, #231915 0%, #120d0b 100%);
+    border-color: rgba(206, 146, 134, 0.28);
+  }
+  .story-modal.theme-tang .story-modal-section { color: #ce9286; }
+  .story-modal.theme-tang .story-modal-img {
+    object-position: center 48%;
   }
 
   /* ===== Responsive hộp xem chi tiết cho mọi cỡ điện thoại & máy tính bảng ===== */

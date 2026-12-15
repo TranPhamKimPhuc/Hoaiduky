@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: #000000;
+  background: radial-gradient(circle at 50% 0%, #141517 0%, #09090b 65%, #050506 100%);
   pointer-events: none;
 }
 
@@ -10,4 +10,640 @@
   flex: 1;
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  padding: 16px clamp(16px, 3.6vw, 48px) 28px;
+  min-height: 0;
+}
+
+/* =========================================================
+   MÀN HÌNH CHÍNH WRITING: BỘ TRANH 3 BỨC ĐỒNG BỘ (0.1 - 0.3)
+   ========================================================= */
+.lv-gallery {
+  width: min(1160px, 100%);
+  margin: 0 auto;
+}
+
+.lv-triptych {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 32px);
+  align-items: stretch;
+}
+
+.lv-era-card {
+  position: relative;
+  height: clamp(470px, 74dvh, 660px);
+  border-radius: 6px;
+  overflow: hidden;
+  /* Nền giấy tuyên đồng nhất cho cả 3 bức tranh */
+  background: #f5f4ef;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 26px 56px rgba(0, 0, 0, 0.62),
+    inset 0 0 0 1px rgba(24, 28, 30, 0.06);
+  cursor: pointer;
+  outline: none;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s ease,
+    border-color 0.3s ease;
+}
+
+/* Viền chỉ mảnh kiểu tranh đóng khung bảo tàng */
+.lv-era-card::after {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(24, 28, 30, 0.09);
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 4;
+  transition: border-color 0.35s ease;
+}
+
+.lv-era-card:hover,
+.lv-era-card:focus-visible {
+  transform: translateY(-6px);
+  border-color: rgba(255, 255, 255, 0.38);
+  box-shadow:
+    0 34px 72px rgba(0, 0, 0, 0.78),
+    0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+.lv-era-card:hover::after {
+  border-color: rgba(24, 28, 30, 0.22);
+}
+
+.lv-era-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #f5f4ef;
+}
+
+/* multiply hòa nền trắng của cả 3 tranh thành cùng một sắc giấy tuyên mịn */
+.lv-era-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  mix-blend-mode: multiply;
+  filter: contrast(1.03) saturate(0.96);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.era-codai .lv-era-img {
+  object-position: 62% center;
+}
+
+.era-canhiendai .lv-era-img {
+  object-position: 38% center;
+}
+
+.era-hiendai .lv-era-img {
+  object-position: 44% center;
+}
+
+.lv-era-card:hover .lv-era-img {
+  transform: scale(1.04);
+}
+
+/* Bố cục chữ tinh giản đặt trọn trong khoảng trắng trên trái, không che hoa */
+.lv-era-meta {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  padding: clamp(24px, 2.8vw, 34px) clamp(22px, 2.4vw, 30px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.lv-era-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.lv-era-code {
+  font-family: 'Saira Extra Condensed', 'Be Vietnam Pro', sans-serif;
+  font-size: clamp(56px, 5.2vw, 74px);
+  font-weight: 500;
+  line-height: 0.86;
+  letter-spacing: 0.04em;
+  color: #191c1e;
+}
+
+.lv-era-rule {
+  width: 24px;
+  height: 1.5px;
+  background: rgba(25, 28, 30, 0.38);
+  transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
+}
+
+.lv-era-card:hover .lv-era-rule {
+  width: 44px;
+  background: rgba(25, 28, 30, 0.72);
+}
+
+.lv-era-title {
+  margin: 0;
+  font-size: clamp(13px, 1.15vw, 15.5px);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #1e2225;
+}
+
+.lv-era-foot {
+  display: flex;
+  align-items: center;
+}
+
+.lv-era-count {
+  padding: 4px 10px;
+  border-radius: 2px;
+  background: rgba(245, 244, 239, 0.84);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(25, 28, 30, 0.12);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #2f353a;
+}
+
+/* =========================================================
+   BÊN TRONG: BÌA HỒ SƠ GÁY ĐỨNG FULL MÀN HÌNH (THẺ 01 -> 05)
+   ========================================================= */
+.lv-binder-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  width: 100vw;
+  height: 100dvh;
+  animation: lvBinderEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes lvBinderEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.lv-binder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  border-radius: 0;
+  overflow: hidden;
+  background: #121316;
+}
+
+/* Gáy đen bên trái giống mẫu ảnh 4 */
+.lv-spine {
+  width: 108px;
+  flex-shrink: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.015) 0 1px,
+      transparent 1px 4px
+    ),
+    linear-gradient(180deg, #17181b 0%, #0c0d0f 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.09);
+  padding: 20px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  color: #eceee8;
+}
+
+.lv-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(244, 246, 240, 0.88);
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.lv-back-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+.lv-spine-vertical {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  user-select: none;
+}
+
+.lv-spine-kicker {
+  font-size: 9px;
+  letter-spacing: 0.26em;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.lv-spine-era {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #f4f5f0;
+}
+
+.lv-spine-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 8.5px;
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.36);
+}
+
+/* Hàng các ngăn hồ sơ đứng (01 -> 05) */
+.lv-tabs-track {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  padding-right: 28px;
+  background: #141518;
+}
+
+.lv-folder {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  transition: flex 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Khi chưa mở thẻ nào: cả 5 dải hồ sơ chia đều full màn hình như mẫu ảnh 4 */
+.lv-tabs-track.is-all-closed .lv-folder.is-collapsed {
+  flex: 1 1 0;
+}
+
+.lv-folder.is-collapsed {
+  flex: 0 0 88px;
+}
+
+.lv-folder.is-open {
+  flex: 1 1 auto;
+}
+
+.lv-folder.is-pinned .lv-divider-rail {
+  background: linear-gradient(180deg, #f3f2ed 0%, #e1e0d9 100%);
+}
+
+.lv-folder.is-pinned .lv-tab-ear::after {
+  content: '';
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #181a1d;
+}
+
+.lv-folder-body {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Dải bìa đứng khi thẻ đang đóng (giống các dải màu xanh / xám / đỏ / đen ở ảnh 4) */
+.lv-strip-cover {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: var(--folder-accent, #2e343a);
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 20px 8px;
+  transition: filter 0.28s ease;
+}
+
+.lv-strip-cover:hover {
+  filter: brightness(1.12);
+}
+
+.lv-strip-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0.04) 45%, rgba(0, 0, 0, 0.52) 100%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.025) 0 1px,
+      transparent 1px 5px
+    );
+  pointer-events: none;
+}
+
+.lv-strip-title {
+  position: relative;
+  z-index: 2;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.86);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-height: 62%;
+}
+
+/* Gáy bìa giấy xám nhạt + tai số 01..05 thò ra so le đúng mẫu ảnh 4 */
+.lv-divider-rail {
+  position: relative;
+  width: 24px;
+  flex-shrink: 0;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background: linear-gradient(180deg, #d7d8d5 0%, #c4c6c2 55%, #b8bab6 100%);
+  box-shadow:
+    inset 1px 0 0 rgba(255, 255, 255, 0.58),
+    -4px 0 14px rgba(0, 0, 0, 0.34);
+  z-index: 4;
+  transition: background 0.22s ease;
+}
+
+.lv-divider-rail:hover {
+  background: linear-gradient(180deg, #e4e5e2 0%, #d2d4d0 100%);
+}
+
+.lv-folder.is-open .lv-divider-rail {
+  background: linear-gradient(180deg, #e8e8e4 0%, #d8d9d4 100%);
+}
+
+.lv-tab-ear {
+  position: absolute;
+  top: var(--tab-top, 14%);
+  left: 100%;
+  width: 24px;
+  height: 82px;
+  background: inherit;
+  border-radius: 0 10px 10px 0;
+  display: grid;
+  place-items: center;
+  box-shadow:
+    4px 4px 12px rgba(0, 0, 0, 0.28),
+    inset -1px 0 0 rgba(255, 255, 255, 0.35);
+  clip-path: polygon(0 0, 100% 10%, 100% 90%, 0 100%);
+  pointer-events: none;
+}
+
+.lv-tab-num {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #181a1d;
+}
+
+/* Trang nội dung mở ra bên trong thẻ đang chọn */
+.lv-sheet {
+  height: 100%;
+  background: linear-gradient(180deg, #f8f7f3 0%, #f1efe8 100%);
+  color: #1e2328;
+  padding: clamp(24px, 3vw, 40px) clamp(26px, 3.6vw, 48px) 24px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  animation: lvSheetFade 0.34s ease both;
+}
+
+@keyframes lvSheetFade {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.lv-sheet-head {
+  flex-shrink: 0;
+}
+
+.lv-sheet-crumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #6a737c;
+}
+
+.lv-sheet-title {
+  margin: 10px 0 0;
+  font-size: clamp(22px, 2.4vw, 32px);
+  font-weight: 600;
+  line-height: 1.24;
+  color: #14181c;
+}
+
+.lv-sheet-quote {
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-style: italic;
+  color: #55606b;
+}
+
+.lv-sheet-rule {
+  height: 1px;
+  margin: 18px 0 16px;
+  background: linear-gradient(90deg, rgba(24, 30, 36, 0.24), rgba(24, 30, 36, 0.04));
+}
+
+.lv-sheet-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+.lv-sheet-content {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.9;
+  font-weight: 400;
+  color: #262c32;
+  white-space: pre-line;
+}
+
+.lv-bold {
+  font-weight: 700;
+  color: #0e1114;
+}
+
+.lv-sheet-empty {
+  height: 100%;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  color: #7b848d;
+}
+
+.lv-empty-code {
+  font-family: 'Saira Extra Condensed', sans-serif;
+  font-size: 40px;
+  letter-spacing: 0.12em;
+  color: rgba(24, 30, 36, 0.18);
+}
+
+.lv-sheet-empty p {
+  margin: 0;
+  font-size: 13px;
+}
+
+/* =========================================================
+   RESPONSIVE TABLET & MOBILE
+   ========================================================= */
+@media (max-width: 920px) {
+  .lv-triptych {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    max-width: 460px;
+  }
+
+  .lv-era-card {
+    height: clamp(230px, 32dvh, 300px);
+  }
+
+  .lv-binder {
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .lv-tabs-track {
+    flex: 1;
+    min-height: 0;
+    flex-direction: column;
+    padding-right: 0;
+  }
+
+  .lv-tabs-track.is-all-closed .lv-folder.is-collapsed {
+    flex: 1 1 0;
+  }
+
+  .lv-spine {
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    padding: 12px 14px;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .lv-spine-vertical {
+    writing-mode: horizontal-tb;
+    transform: none;
+    gap: 8px;
+  }
+
+  .lv-spine-kicker,
+  .lv-spine-footer {
+    display: none;
+  }
+
+  .lv-spine-era {
+    font-size: 13px;
+  }
+
+  .lv-tabs-track {
+    flex: 1;
+    min-height: 0;
+    flex-direction: column;
+  }
+
+  .lv-folder {
+    flex-direction: column-reverse;
+  }
+
+  .lv-folder.is-collapsed {
+    flex: 0 0 42px;
+  }
+
+  .lv-folder.is-open {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .lv-folder.is-collapsed .lv-folder-body {
+    display: none;
+  }
+
+  .lv-divider-rail {
+    width: 100%;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  }
+
+  .lv-tab-ear {
+    position: static;
+    width: auto;
+    height: auto;
+    background: transparent;
+    box-shadow: none;
+    clip-path: none;
+  }
+
+  .lv-tab-num {
+    writing-mode: horizontal-tb;
+    transform: none;
+    font-size: 12px;
+  }
+
+  .lv-sheet {
+    padding: 18px 18px 16px;
+  }
+
+  .lv-sheet-title {
+    font-size: 20px;
+  }
+
+  .lv-sheet-content {
+    font-size: 13.5px;
+    line-height: 1.78;
+  }
 }
