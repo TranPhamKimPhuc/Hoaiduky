@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { WRITING_ERAS } from '../data/writingEntries.js';
 import './LuyenViet.css';
 
@@ -19,6 +20,7 @@ export default function LuyenViet() {
   const [activeEraKey, setActiveEraKey] = useState(null);
   const [hoveredEntryId, setHoveredEntryId] = useState(null);
   const [pinnedEntryId, setPinnedEntryId] = useState(null);
+  const [chapterByEntry, setChapterByEntry] = useState({});
 
   const activeEra = WRITING_ERAS.find((era) => era.key === activeEraKey) || null;
   const openEntryId = pinnedEntryId ?? hoveredEntryId;
@@ -92,7 +94,12 @@ export default function LuyenViet() {
           </div>
         </section>
       ) : (
-        <section className={`lv-binder-wrap ${activeEra.theme}`} aria-label={`Tập lưu trữ ${activeEra.title}`}>
+        createPortal(
+          <section
+            className={`lv-binder-wrap ${activeEra.theme}`}
+            aria-label={`Tập lưu trữ ${activeEra.title}`}
+            style={{ '--era-image': `url(${activeEra.image})` }}
+          >
           <div className="lv-binder">
             {/* Gáy bìa trái kiểu hồ sơ Délavé */}
             <aside className="lv-spine">
@@ -153,54 +160,129 @@ export default function LuyenViet() {
                       {!isOpen ? (
                         <div
                           className="lv-strip-cover"
-                          style={
-                            entry.coverImage
-                              ? { backgroundImage: `url(${entry.coverImage})` }
-                              : undefined
-                          }
+                          style={{
+                            backgroundImage: entry.coverImage
+                              ? `url(${entry.coverImage})`
+                              : 'var(--era-image)',
+                            backgroundPosition: entry.coverImage
+                              ? 'center'
+                              : `${idx * 25}% center`,
+                          }}
                         >
+                          {!entry.coverImage && <div className="lv-strip-tint" />}
                           <div className="lv-strip-overlay" />
+                          <span className="lv-strip-code">{entry.code}</span>
                           <span className="lv-strip-title">
                             {entry.title || `Bản thảo ${entry.code}`}
                           </span>
                         </div>
                       ) : (
-                        <article className="lv-sheet">
-                          <header className="lv-sheet-head">
-                            <div className="lv-sheet-crumb">
-                              <span>{activeEra.code} · {activeEra.title}</span>
-                              <span>/</span>
-                              <span>NO.{entry.code}</span>
-                              {entry.date && (
-                                <>
-                                  <span>·</span>
-                                  <span>{entry.date}</span>
-                                </>
-                              )}
-                            </div>
+                        <article className="lv-sheet" data-code={entry.code}>
+                          {(() => {
+                            const chapters = entry.chapters?.length
+                              ? entry.chapters
+                              : [
+                                  {
+                                    id: 1,
+                                    code: '01',
+                                    label: 'Chương 01',
+                                    title: entry.title,
+                                    subtitle: entry.subtitle,
+                                    date: entry.date,
+                                    content: entry.content,
+                                  },
+                                ];
+                            const entryKey = `${activeEra.key}-${entry.id}`;
+                            const activeChId = chapterByEntry[entryKey] ?? chapters[0].id;
+                            const activeCh =
+                              chapters.find((c) => c.id === activeChId) || chapters[0];
+                            const displayTitle =
+                              activeCh.title || entry.title || `Bản thảo số ${entry.code}`;
+                            const displaySubtitle = activeCh.subtitle || entry.subtitle;
+                            const displayDate = activeCh.date || entry.date;
+                            const displayContent = activeCh.content || entry.content;
 
-                            <h1 className="lv-sheet-title">
-                              {entry.title || `Bản thảo số ${entry.code}`}
-                            </h1>
+                            return (
+                              <div className="lv-sheet-layout">
+                                {/* Mini bar tag chuyển chương bên trái */}
+                                <nav
+                                  className="lv-chapter-bar"
+                                  aria-label="Chuyển chương"
+                                  onClick={(e) => e.stopPropagation()}
+                                >
+                                  <span className="lv-chapter-kicker">CHƯƠNG</span>
+                                  <div className="lv-chapter-list" role="tablist">
+                                    {chapters.map((ch) => {
+                                      const isCurrent = ch.id === activeCh.id;
+                                      return (
+                                        <button
+                                          key={ch.id}
+                                          type="button"
+                                          role="tab"
+                                          aria-selected={isCurrent}
+                                          className={`lv-chapter-tag ${isCurrent ? 'is-active' : ''}`}
+                                          onClick={(e) => {
+                                            e.stopPropagation();
+                                            setPinnedEntryId(entry.id);
+                                            setChapterByEntry((prev) => ({
+                                              ...prev,
+                                              [entryKey]: ch.id,
+                                            }));
+                                          }}
+                                        >
+                                          <span className="lv-chapter-tag-no">{ch.code}</span>
+                                          <span className="lv-chapter-tag-lbl">
+                                            {ch.title || ch.label}
+                                          </span>
+                                        </button>
+                                      );
+                                    })}
+                                  </div>
+                                </nav>
 
-                            {entry.subtitle && (
-                              <p className="lv-sheet-quote">{entry.subtitle}</p>
-                            )}
-                            <div className="lv-sheet-rule" />
-                          </header>
+                                {/* Nội dung trang giấy bên phải */}
+                                <div className="lv-sheet-main">
+                                  <header className="lv-sheet-head">
+                                    <div className="lv-sheet-crumb">
+                                      <span>{activeEra.code} · {activeEra.title}</span>
+                                      <span>/</span>
+                                      <span>NO.{entry.code}</span>
+                                      <span>/</span>
+                                      <span>{activeCh.label}</span>
+                                      {displayDate && (
+                                        <>
+                                          <span>·</span>
+                                          <span>{displayDate}</span>
+                                        </>
+                                      )}
+                                    </div>
 
-                          <div className="lv-sheet-scroll">
-                            {entry.content ? (
-                              <p className="lv-sheet-content">
-                                {renderWritingText(entry.content)}
-                              </p>
-                            ) : (
-                              <div className="lv-sheet-empty">
-                                <span className="lv-empty-code">NO.{entry.code}</span>
-                                <p>Trang giấy này đang để trống, chờ nét chữ tiếp theo của bạn.</p>
+                                    <h1 className="lv-sheet-title">{displayTitle}</h1>
+
+                                    {displaySubtitle && (
+                                      <p className="lv-sheet-quote">{displaySubtitle}</p>
+                                    )}
+                                    <div className="lv-sheet-rule" />
+                                  </header>
+
+                                  <div className="lv-sheet-scroll">
+                                    {displayContent ? (
+                                      <p className="lv-sheet-content">
+                                        {renderWritingText(displayContent)}
+                                      </p>
+                                    ) : (
+                                      <div className="lv-sheet-empty">
+                                        <span className="lv-empty-code">
+                                          NO.{entry.code} · C.{activeCh.code}
+                                        </span>
+                                        <p>Trang giấy này đang để trống, chờ nét chữ tiếp theo của bạn.</p>
+                                      </div>
+                                    )}
+                                  </div>
+                                </div>
                               </div>
-                            )}
-                          </div>
+                            );
+                          })()}
                         </article>
                       )}
                     </div>
@@ -223,7 +305,9 @@ export default function LuyenViet() {
               })}
             </div>
           </div>
-        </section>
+        </section>,
+        document.body
+        )
       )}
     </div>
   );

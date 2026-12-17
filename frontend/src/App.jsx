@@ -10,6 +10,7 @@ import HoaiDuKy from './pages/HoaiDuKy.jsx';
 import Relationship from './pages/Relationship.jsx';
 import LuyenViet from './pages/LuyenViet.jsx';
 import Lab from './pages/Lab.jsx';
+import NationalInfo from './pages/NationalInfo.jsx';
 
 export default function App() {
   return (
@@ -26,6 +27,7 @@ export default function App() {
           <Route path="/relationship" element={<Relationship />} />
           <Route path="/luyen-viet" element={<LuyenViet />} />
           <Route path="/lab" element={<Lab />} />
+          <Route path="/national-information" element={<NationalInfo />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

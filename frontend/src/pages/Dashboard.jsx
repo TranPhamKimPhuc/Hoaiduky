@@ -6,7 +6,7 @@ const FRAMES = [
   { src: '/frame-2.jpg', caption: 'Hiên mưa · Tĩnh lặng' },
 ];
 
-const APPS = [
+const APPS_TOP = [
   {
     name: 'SPOTIFY',
     icon: '/icon-spotify.jpg',
@@ -36,6 +36,27 @@ const APPS = [
   },
 ];
 
+const APPS_BOTTOM = [
+  {
+    name: 'NATIONAL INFORMATION',
+    icon: '/icon-national.jpg',
+    to: '/national-information',
+  },
+];
+
+const renderAppTile = (app) => (
+  <Link key={app.name} to={app.to} className="ipad-app-tile">
+    <span className={`ipad-app-icon ${app.padded ? 'is-padded' : ''}`}>
+      <img
+        src={app.icon}
+        alt={app.name}
+        style={app.objectPosition ? { objectPosition: app.objectPosition } : undefined}
+      />
+    </span>
+    <span className="ipad-app-label">{app.name}</span>
+  </Link>
+);
+
 export default function Dashboard() {
   return (
     <div className="desk-wrap">
@@ -50,25 +71,18 @@ export default function Dashboard() {
       </aside>
 
       <div className="right-stage">
-        <section className="ipad-apps" aria-label="Ứng dụng">
-          {APPS.map((app) => (
-            <Link key={app.name} to={app.to} className="ipad-app-tile">
-              <span className={`ipad-app-icon ${app.padded ? 'is-padded' : ''}`}>
-                <img
-                  src={app.icon}
-                  alt={app.name}
-                  style={app.objectPosition ? { objectPosition: app.objectPosition } : undefined}
-                />
-              </span>
-              <span className="ipad-app-label">{app.name}</span>
-            </Link>
-          ))}
+        <section className="ipad-apps" aria-label="Ứng dụng hàng trên">
+          {APPS_TOP.map(renderAppTile)}
         </section>
 
         <figure className="photo-frame frame-under-apps">
           <img src="/frame-3.jpg" alt="Liên · Đầm sen" className="photo-img" />
           <div className="photo-vignette" />
         </figure>
+
+        <section className="ipad-apps" aria-label="Ứng dụng hàng dưới">
+          {APPS_BOTTOM.map(renderAppTile)}
+        </section>
       </div>
     </div>
   );

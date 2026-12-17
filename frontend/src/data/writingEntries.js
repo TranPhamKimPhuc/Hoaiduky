@@ -1,3 +1,14 @@
+const createChapter = (num, overrides = {}) => ({
+  id: num,
+  code: String(num).padStart(2, '0'),
+  label: `Chương ${String(num).padStart(2, '0')}`,
+  title: '',
+  subtitle: '',
+  date: '',
+  content: '',
+  ...overrides,
+});
+
 const createEntry = (num, accent, overrides = {}) => ({
   id: num,
   code: String(num).padStart(2, '0'),
@@ -7,6 +18,7 @@ const createEntry = (num, accent, overrides = {}) => ({
   coverImage: '',
   accent,
   content: '',
+  chapters: [createChapter(1), createChapter(2), createChapter(3)],
   ...overrides,
 });
 
