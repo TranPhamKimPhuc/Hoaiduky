@@ -434,6 +434,15 @@
   color: #b8d88a;
 }
 
+.ticket-story-pop.theme-chung {
+  background: rgba(20, 22, 27, 0.94);
+  border-color: rgba(186, 194, 208, 0.3);
+}
+
+.ticket-story-pop.theme-chung .story-pop-no {
+  color: #bac2d0;
+}
+
 /* Thẻ chưa có nội dung: thẻ xám lì dịu mắt */
 /* Thẻ chưa có nội dung: xám than lì đồng bộ tông tối trầm */
 .ticket-card.is-blank {
@@ -1562,6 +1571,56 @@
     border-top-color: rgba(208, 232, 194, 0.22);
   }
 
+  /* Chủ đề Thẻ 10 (Hoài Du Ký): Chung (mực lam khói & sương bạc) */
+  .ticket-card.theme-chung {
+    background: linear-gradient(180deg, #1d2026 0%, #13151a 66%, #0c0d11 100%);
+    color: #eceff4;
+  }
+
+  .ticket-card.theme-chung .ticket-art {
+    background: #171a20;
+  }
+
+  .ticket-card.theme-chung .ticket-art::after {
+    background: linear-gradient(to top, #1d2026 0%, transparent 40%);
+  }
+
+  .ticket-card.theme-chung .ticket-stamp {
+    color: #c2cad8;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.78));
+  }
+
+  .ticket-card.theme-chung .ticket-img {
+    object-position: 36% 52%;
+  }
+
+  .ticket-card.theme-chung .stub-img {
+    object-position: 38% 58%;
+  }
+
+  .ticket-card.theme-chung .stub-arch {
+    color: #b4bdcc;
+  }
+
+  .ticket-card.theme-chung .ticket-sub,
+  .ticket-card.theme-chung .ticket-note,
+  .ticket-card.theme-chung .stub-ref {
+    color: rgba(226, 231, 240, 0.78);
+  }
+
+  .ticket-card.theme-chung .stub-footer {
+    color: #e6ebf2;
+  }
+
+  .ticket-card.theme-chung .ticket-qr,
+  .ticket-card.theme-chung .ticket-barcode {
+    color: rgba(222, 228, 238, 0.84);
+  }
+
+  .ticket-card.theme-chung .ticket-tear {
+    border-top-color: rgba(206, 214, 228, 0.2);
+  }
+
   /* Phần trên của vé (66%) */
   .ticket-top {
     height: 66%;
@@ -2133,6 +2192,15 @@
   .story-modal.theme-thaukhan .story-modal-section { color: #b8d88a; }
   .story-modal.theme-thaukhan .story-modal-img {
     object-position: center 44%;
+  }
+
+  .story-modal.theme-chung {
+    background: linear-gradient(180deg, #1a1d24 0%, #0e1015 100%);
+    border-color: rgba(186, 194, 208, 0.26);
+  }
+  .story-modal.theme-chung .story-modal-section { color: #bac2d0; }
+  .story-modal.theme-chung .story-modal-img {
+    object-position: 36% 52%;
   }
 
   /* ===== Responsive hộp xem chi tiết cho mọi cỡ điện thoại & máy tính bảng ===== */
