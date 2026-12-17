@@ -1020,7 +1020,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Noto Serif', 'Times New Roman', serif;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -1029,7 +1029,7 @@
 
 .tth-title {
   margin: 0;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Noto Serif', 'Times New Roman', serif;
   font-size: 20px;
   font-weight: 600;
   letter-spacing: 0.03em;
@@ -1143,7 +1143,7 @@
   position: absolute;
   right: 10px;
   bottom: -14px;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Noto Serif', 'Times New Roman', serif;
   font-size: 92px;
   line-height: 1;
   color: rgba(233, 207, 156, 0.05);
@@ -1169,7 +1169,7 @@
 
 .tth-folio-title {
   margin: 0;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Noto Serif', 'Times New Roman', serif;
   font-size: 19px;
   font-weight: 600;
   color: #fff8eb;
@@ -1209,7 +1209,7 @@
   padding: 10px 14px;
   border-left: 2px solid rgba(233, 207, 156, 0.55);
   background: linear-gradient(90deg, rgba(233, 207, 156, 0.06), transparent 90%);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Noto Serif', 'Times New Roman', serif;
   font-style: italic;
   font-size: 13px;
   line-height: 1.72;
@@ -1272,7 +1272,7 @@
 }
 
 .tth-empty-hanzi {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Noto Serif', 'Times New Roman', serif;
   font-size: 46px;
   line-height: 1;
   color: rgba(233, 207, 156, 0.24);
@@ -1320,7 +1320,7 @@
 }
 
 .tth-comp-head span {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Noto Serif', 'Times New Roman', serif;
   font-size: 11px;
   color: #e6cc98;
   opacity: 0.85;
@@ -1379,7 +1379,7 @@
 }
 
 .tth-input-title {
-  font-family: Georgia, 'Times New Roman', serif !important;
+  font-family: 'Noto Serif', 'Times New Roman', serif !important;
   font-size: 16px !important;
   padding: 10px 12px !important;
   color: #fff6e3 !important;
@@ -1492,7 +1492,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Noto Serif', 'Times New Roman', serif;
   font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -1516,7 +1516,7 @@
 
 .tth-sheet-title {
   margin: 2px 0 0;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Noto Serif', 'Times New Roman', serif;
   font-size: 24px;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -1572,7 +1572,7 @@
 
 .tth-sheet-sec h4 {
   margin: 0 0 5px;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Noto Serif', 'Times New Roman', serif;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -1591,7 +1591,7 @@
 }
 
 .tth-sheet-sec pre.is-verse {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Noto Serif', 'Times New Roman', serif;
   font-style: italic;
   font-size: 13px;
   line-height: 1.76;
@@ -1670,5 +1670,303 @@
 
   .vqq-panel {
     max-height: 620px;
+  }
+}
+
+
+/* =====================================================================
+   REFINED EDITORIAL LAYER — gọn, thoáng, ít khung lồng nhau
+   ===================================================================== */
+.vqq-panel {
+  padding: 24px 26px;
+}
+
+.vqq-grid-2 {
+  gap: 0;
+}
+
+.vqq-grid-2 > .vqq-col {
+  padding: 0 26px;
+}
+
+.vqq-grid-2 > .vqq-col:first-child {
+  padding-left: 0;
+}
+
+.vqq-grid-2 > .vqq-col:last-child {
+  padding-right: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.vqq-col,
+.vqq-stack {
+  gap: 26px;
+}
+
+/* Khối nội dung: bỏ vạch dọc dày & nền xám, thay bằng tiêu đề kẻ chỉ mảnh */
+.vqq-block {
+  padding: 0;
+  border-left: none;
+  border-radius: 0;
+  background: none;
+  gap: 9px;
+}
+
+.vqq-block h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 4px;
+  font-size: 9.5px;
+  letter-spacing: 0.24em;
+  color: var(--b-accent, #e6cc98);
+}
+
+.vqq-block h3::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  flex-shrink: 0;
+  transform: rotate(45deg);
+  background: var(--b-accent, #e6cc98);
+  box-shadow: 0 0 8px var(--b-accent, #e6cc98);
+}
+
+.vqq-block h3::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.14), transparent);
+}
+
+.vqq-block p {
+  font-size: 12.5px;
+  line-height: 1.72;
+  color: rgba(232, 238, 234, 0.82);
+}
+
+/* Các hàng danh sách: kính rất nhẹ, viền mảnh, bo đều */
+.vqq-outside-row,
+.vqq-le-item,
+.vqq-fam-row,
+.vqq-xh-row {
+  padding: 10px 13px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.022);
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.vqq-outside-row:hover,
+.vqq-le-item:hover,
+.vqq-fam-row:hover,
+.vqq-xh-row:hover {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.11);
+}
+
+.vqq-outside-row strong,
+.vqq-le-item strong {
+  font-family: 'Noto Serif', 'Times New Roman', serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #fbf1dc;
+}
+
+.vqq-outside-row span {
+  font-size: 11.5px;
+  color: rgba(214, 224, 218, 0.66);
+}
+
+.vqq-outside-list,
+.vqq-le-list {
+  gap: 8px;
+}
+
+/* Bảng phẩm trật: dải màu nhạt theo phẩm, bỏ khung xám nặng */
+.vqq-rank-table {
+  gap: 4px;
+}
+
+.vqq-rank-row {
+  grid-template-columns: 8px 1.25fr 1fr 1fr;
+  gap: 14px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--rk-color) 16%, transparent) 0%,
+    rgba(255, 255, 255, 0.018) 46%,
+    transparent 100%
+  );
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.vqq-rank-row:hover {
+  border-color: color-mix(in srgb, var(--rk-color) 40%, transparent);
+  transform: translateX(2px);
+}
+
+.vqq-rk-swatch {
+  width: 8px;
+  height: 8px;
+}
+
+.vqq-rk-grade {
+  font-family: 'Noto Serif', 'Times New Roman', serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #fff6e4;
+}
+
+.vqq-rk-val {
+  font-size: 12px;
+  color: rgba(226, 234, 228, 0.76);
+}
+
+/* Thẻ chi tiết (gia tộc, cơ quan, kỳ thi…) */
+.vqq-gt-list {
+  gap: 10px;
+}
+
+.vqq-gt-card {
+  padding: 13px 15px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-left: 2px solid var(--g-color, #e6cc98);
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--g-color, #e6cc98) 8%, transparent) 0%,
+    rgba(255, 255, 255, 0.015) 60%
+  );
+}
+
+.vqq-gt-head strong {
+  font-family: 'Noto Serif', 'Times New Roman', serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #fff6e4;
+}
+
+.vqq-gcard {
+  padding: 15px 17px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-top: 2px solid var(--g-color, #e6cc98);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--g-color, #e6cc98) 7%, transparent) 0%,
+    rgba(255, 255, 255, 0.015) 50%
+  );
+}
+
+.vqq-gcard h4 {
+  font-family: 'Noto Serif', 'Times New Roman', serif;
+  font-weight: 500;
+  font-size: 13.5px;
+  color: #fff6e4;
+}
+
+.vqq-badge {
+  padding: 2px 8px;
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Thanh tóm tắt nhanh đầu tab: phẳng, chia cột bằng vạch mảnh */
+.vqq-tldr {
+  gap: 0;
+  padding: 4px 0 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.vqq-tldr-item {
+  padding: 2px 20px;
+  border: none;
+  border-radius: 0;
+  background: none;
+}
+
+.vqq-tldr-item:first-child {
+  padding-left: 0;
+}
+
+.vqq-tldr-item + .vqq-tldr-item {
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.vqq-tldr-item strong {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: rgba(246, 248, 244, 0.92);
+}
+
+/* Bảng tổng hợp cuối tab */
+.vqq-summary-section {
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.vqq-summary-table td {
+  padding: 10px 12px;
+}
+
+.vqq-summary-table th {
+  padding: 10px 12px;
+  background: transparent;
+  border-bottom: 1px solid rgba(233, 207, 156, 0.22);
+}
+
+.vqq-summary-table tbody tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.018);
+}
+
+/* Thanh nhánh & tab con: viên nang mảnh hơn */
+.vqq-branches,
+.vqq-subtabs {
+  padding: 4px;
+  border-radius: 999px;
+}
+
+.vqq-branch-btn,
+.vqq-stab {
+  padding: 7px 15px;
+  border-radius: 999px;
+}
+
+/* Thẻ hí kịch Tích Tân Hiên: chữ Việt hiển thị chuẩn, nhẹ khung */
+.tth-folio-card {
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.36);
+  border-color: rgba(233, 207, 156, 0.16);
+}
+
+.tth-folio-verse {
+  font-size: 13.5px;
+  line-height: 1.85;
+}
+
+@media (max-width: 960px) {
+  .vqq-grid-2 > .vqq-col,
+  .vqq-grid-2 > .vqq-col:first-child,
+  .vqq-grid-2 > .vqq-col:last-child {
+    padding: 0;
+    border-left: none;
+  }
+
+  .vqq-grid-2 {
+    gap: 26px;
+  }
+
+  .vqq-tldr-item,
+  .vqq-tldr-item:first-child {
+    padding: 8px 0;
+  }
+
+  .vqq-tldr-item + .vqq-tldr-item {
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
   }
 }
