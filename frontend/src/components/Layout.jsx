@@ -67,6 +67,12 @@ export default function Layout() {
         <Outlet context={{ soundOn: ambientOn, toggleSound: toggleAmbient }} />
       </main>
 
+      {pathname !== '/national-information' && pathname !== '/luyen-viet' && (
+        <p className="site-image-disclaimer">
+          Tác quyền hình ảnh: Hình ảnh trên trang chỉ dùng với mục đích thẩm mỹ, phi thương mại và không xâm phạm hay đánh cắp bản quyền. Nếu có vấn đề về tác quyền, kính mong tác giả nhắn tin trực tiếp cho người làm web.
+        </p>
+      )}
+
       <div className="ipad-home-bar" />
     </div>
   );

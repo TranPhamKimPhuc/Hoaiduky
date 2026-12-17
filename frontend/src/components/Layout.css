@@ -379,6 +379,24 @@
   flex-direction: column;
 }
 
+.site-image-disclaimer {
+  position: fixed;
+  left: 18px;
+  bottom: 8px;
+  z-index: 15;
+  margin: 0;
+  min-height: 30px;
+  max-width: min(640px, calc(50vw - 110px));
+  display: flex;
+  align-items: center;
+  font-size: 10px;
+  line-height: 1.42;
+  letter-spacing: 0.01em;
+  color: rgba(188, 194, 190, 0.58);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+}
+
 .ipad-home-bar {
   position: fixed;
   z-index: 20;
@@ -395,4 +413,12 @@
 @media (max-width: 680px) {
   .ipad-topbar { padding: 12px 16px; }
   .ipad-sys-icons { display: none; }
+  .site-image-disclaimer {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    max-width: 100%;
+    padding: 4px 16px 24px;
+    font-size: 9.5px;
+  }
 }
