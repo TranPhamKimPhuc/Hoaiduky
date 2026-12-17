@@ -425,6 +425,15 @@
   color: #ce9286;
 }
 
+.ticket-story-pop.theme-thaukhan {
+  background: rgba(20, 31, 22, 0.92);
+  border-color: rgba(184, 216, 138, 0.32);
+}
+
+.ticket-story-pop.theme-thaukhan .story-pop-no {
+  color: #b8d88a;
+}
+
 /* Thẻ chưa có nội dung: thẻ xám lì dịu mắt */
 /* Thẻ chưa có nội dung: xám than lì đồng bộ tông tối trầm */
 .ticket-card.is-blank {
@@ -1503,6 +1512,56 @@
     border-top-color: rgba(230, 214, 206, 0.2);
   }
 
+  /* Chủ đề Thẻ 04 (Đỉnh Tùy): Thâu Khán (trúc xanh nắng sớm & sông ngọc) */
+  .ticket-card.theme-thaukhan {
+    background: linear-gradient(180deg, #1d2c20 0%, #131e15 66%, #0c140e 100%);
+    color: #eef5e9;
+  }
+
+  .ticket-card.theme-thaukhan .ticket-art {
+    background: #17241a;
+  }
+
+  .ticket-card.theme-thaukhan .ticket-art::after {
+    background: linear-gradient(to top, #1d2c20 0%, transparent 40%);
+  }
+
+  .ticket-card.theme-thaukhan .ticket-stamp {
+    color: #c5e296;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.72));
+  }
+
+  .ticket-card.theme-thaukhan .ticket-img {
+    object-position: center 44%;
+  }
+
+  .ticket-card.theme-thaukhan .stub-img {
+    object-position: center 54%;
+  }
+
+  .ticket-card.theme-thaukhan .stub-arch {
+    color: #b8d88a;
+  }
+
+  .ticket-card.theme-thaukhan .ticket-sub,
+  .ticket-card.theme-thaukhan .ticket-note,
+  .ticket-card.theme-thaukhan .stub-ref {
+    color: rgba(230, 242, 224, 0.78);
+  }
+
+  .ticket-card.theme-thaukhan .stub-footer {
+    color: #eaf2e4;
+  }
+
+  .ticket-card.theme-thaukhan .ticket-qr,
+  .ticket-card.theme-thaukhan .ticket-barcode {
+    color: rgba(226, 240, 220, 0.84);
+  }
+
+  .ticket-card.theme-thaukhan .ticket-tear {
+    border-top-color: rgba(208, 232, 194, 0.22);
+  }
+
   /* Phần trên của vé (66%) */
   .ticket-top {
     height: 66%;
@@ -2065,6 +2124,15 @@
   .story-modal.theme-tang .story-modal-section { color: #ce9286; }
   .story-modal.theme-tang .story-modal-img {
     object-position: center 48%;
+  }
+
+  .story-modal.theme-thaukhan {
+    background: linear-gradient(180deg, #19261c 0%, #0e1610 100%);
+    border-color: rgba(184, 216, 138, 0.28);
+  }
+  .story-modal.theme-thaukhan .story-modal-section { color: #b8d88a; }
+  .story-modal.theme-thaukhan .story-modal-img {
+    object-position: center 44%;
   }
 
   /* ===== Responsive hộp xem chi tiết cho mọi cỡ điện thoại & máy tính bảng ===== */
