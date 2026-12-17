@@ -1,0 +1,85 @@
+export const HI_KICH_TAGS = [
+  'Triều chính ẩn dụ',
+  'Khuê phòng · Nhân tình',
+  'Án oan · Công đường',
+  'Giang hồ · Trà quán',
+  'Tình duyên · Bi kịch',
+  'Châm biếm thế thái',
+];
+
+export const WRITING_PROMPTS = [
+  {
+    id: 'prompt-dong-cung',
+    tag: 'Triều chính ẩn dụ',
+    title: 'Phượng Đậu Cành Ngô (Ẩn dụ Trữ vị)',
+    premise: 'Mượn chuyện một vị trưởng công chúa tiền triều thay cha cầm ấn giám quốc, giữa vòng vây văn thần lão luyện và một tiểu hoàng tử mới lên chín — không nhắc tên thật, chỉ gợi sóng ngầm.',
+    openingVerse: 'Phượng đậu cành ngô gió Bắc gào,\nLong đình khép cửa, mộng chiêm bao.\nChín thu còn nhỏ, ngôi chưa định,\nMột bức rèm thưa, mấy lưỡi đao.',
+    roles: 'Đán (Nữ giám quốc) · Lão Sinh (Thái phó phe văn) · Tịnh (Ngự sử giữ lễ pháp) · Sửu (Thái giám truyền chỉ)',
+    setting: 'Đêm canh ba, điện tiền đèn lồng lay gió, tiếng trống canh vọng từ xa.',
+  },
+  {
+    id: 'prompt-cong-duong',
+    tag: 'Án oan · Công đường',
+    title: 'Mực Đen Giấy Trắng (Hình án chốn kinh kỳ)',
+    premise: 'Một thư sinh nghèo bị vu oan buôn muối lậu không Dẫn để che tội cho một thương hiệu lớn. Quan xét án bề ngoài lạnh lùng, nhưng chỉ nhìn nét mực trên Quán Điệp đã thấy sơ hở.',
+    openingVerse: 'Công đường ba tiếng mõ vang ngân,\nGiấy trắng mực đen rõ giả chân.\nChớ bảo quyền cao che mắt thánh,\nMột giọt sương rơi thấu bụi trần.',
+    roles: 'Tiểu Sinh (Thư sinh hàm oan) · Chính Sinh (Vị quan hình án ôn hòa) · Tịnh (Chưởng quỹ gian thương)',
+    setting: 'Giờ Thìn tại công đường, mưa phùn tháng 3, trên án chỉ đặt một tờ Quán Điệp rách góc.',
+  },
+  {
+    id: 'prompt-khue-phong',
+    tag: 'Khuê phòng · Nhân tình',
+    title: 'Nét Họa Mi Tàn (Nỗi lòng khuê môn)',
+    premise: 'Viết về hai tỷ muội nhà danh môn trước ngày xuất giá liên hôn chính trị: người giữ nụ cười đoan trang trước gương đồng, kẻ lặng lẽ vẽ nốt nét mày cuối cùng rồi cất bút.',
+    openingVerse: 'Gương đồng soi bóng nét mày thanh,\nMột bức hôn thư buộc nửa sinh.\nCửa lớn rèm sâu ai thấu hiểu,\nHương tàn khói lạnh tiễn xuân xanh.',
+    roles: 'Chính Đán (Trưởng tỷ sắp xuất giá) · Hoa Đán (Muội muội) · Lão Đán (Mẫu thân)',
+    setting: 'Sáng sớm giờ Mão trong khuê viện, hoa mai ngoài hiên rụng lất phất, bàn trang điểm đặt hộp phấn son.',
+  },
+  {
+    id: 'prompt-thinh-phong',
+    tag: 'Giang hồ · Trà quán',
+    title: 'Chén Trà Thính Phong (Châm biếm tin đồn)',
+    premise: 'Lấy bối cảnh một trà quán Bính hạng ở Nam Thị, nơi khách giang hồ, sĩ tử rớt khoa và gia đinh thế gia tụ tập đổi ba đồng bạc lấy nửa câu mật tin.',
+    openingVerse: 'Một ấm trà thơm đổi vạn lời,\nThật giả phân tranh giữa cuộc đời.\nChớ tưởng tường cao không có mắt,\nGió qua đầu phố đã lan khơi.',
+    roles: 'Sửu (Tiểu nhị lanh lợi) · Lão Sinh (Thuyết thư tiên sinh) · Tiểu Sinh (Khách áo xanh che mặt)',
+    setting: 'Chiều muộn giờ Dậu, lồng đèn đỏ mới thắp, tiếng đàn tỳ bà lẫn tiếng xóc thẻ.',
+  },
+];
+
+export const EMPTY_SCRIPT_TEMPLATE = {
+  id: '',
+  title: '',
+  tags: ['Triều chính ẩn dụ'],
+  penName: 'Tích Tân Hiên Chủ Nhân',
+  chapter: 'Hồi thứ nhất · Chiết mở màn',
+  printDate: 'Chiêu Hoằng năm thứ 13',
+  venue: 'Thư quán & Kịch quán kinh thành (Khắc in kín)',
+  secrecy: 'Lưu hành kín',
+  openingVerse: '',
+  roles: 'Sinh (Nam chính): \nĐán (Nữ chính): \nTịnh (Quyền thần / Phản diện): \nSửu (Vai hề / Dẫn chuyện): ',
+  setting: '',
+  spoken: '',
+  sung: '',
+  stageAction: '',
+  closingVerse: '',
+};
+
+export const INITIAL_SAMPLE_SCRIPTS = [
+  {
+    id: 'sample-1',
+    title: 'Sương Lạnh Kinh Thành',
+    tags: ['Khuê phòng · Nhân tình', 'Châm biếm thế thái'],
+    penName: 'Tích Tân Hiên Chủ Nhân',
+    chapter: 'Chiết thứ nhất · Khai quyển',
+    printDate: 'Chiêu Hoằng năm thứ 13 · Trọng Đông',
+    venue: 'Khắc mộc bản kín — Lưu truyền Nam Thị',
+    secrecy: 'Lưu hành kín',
+    openingVerse: 'Kinh thành tuyết mỏng phủ thềm son,\nĐèn sách thâu đêm giữ nếp tròn.\nMột nét họa mi che sóng dữ,\nNghìn lời hí khúc gửi trăng non.',
+    roles: 'Tiểu Sinh (Công tử áo xanh, tính xa cách)\nChính Đán (Tỷ tỷ khuê môn, giọng ôn nhu)\nSửu (Thuyết thư tiên sinh nơi đầu phố)',
+    setting: 'Đêm canh hai, tuyết nhẹ rơi ngoài song cửa sổ; trên án bày một cuốn kinh sử mở dở, dưới đáy nghiên giấu tờ bản thảo chưa ráo mực.',
+    spoken: '[Tiểu Sinh khẽ đặt bút, nhìn ra bóng tuyết]: "Người đời chỉ thấy nếp nhà cao rộng, nào hay dưới mái ngói son cũng có tiếng thở dài chẳng tiện nói ra."',
+    sung: '[Xướng · Điệu Thanh Bình Nhạc]:\nMực mài đêm vắng tay sương,\nNửa câu kinh sử, nửa đường phù vân.\nGửi vào khúc hát trần gian,\nGiữ cho khuê các bình an trọn đời.',
+    stageAction: '[Khoa]: Tiểu Sinh thổi tắt một ngọn nến, cất bản thảo vào hộp gỗ đàn hương, khoác áo bước ra hành lang.',
+    closingVerse: 'Hạ màn trống điểm canh ba,\nTên người ẩn khuất, khúc ca còn truyền.',
+  },
+];

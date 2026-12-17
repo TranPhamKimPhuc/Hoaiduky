@@ -2,7 +2,21 @@
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: #000000;
+  background: url('/national-bg.jpg') center / cover no-repeat;
+  filter: brightness(0.48) contrast(1.06) saturate(0.86);
+  transform: scale(1.02);
+  pointer-events: none;
+}
+
+.ni-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 80% 75% at 52% 45%,
+    rgba(6, 9, 7, 0.28) 0%,
+    rgba(4, 6, 5, 0.72) 100%
+  );
   pointer-events: none;
 }
 
@@ -10,4 +24,462 @@
   flex: 1;
   display: flex;
   flex-direction: column;
+  min-height: 0;
+}
+
+/* Chữ Hán chìm mờ ở góc phải dưới tạo khí chất cổ phong trầm mặc */
+.ni-ambient-hanzi {
+  position: fixed;
+  right: clamp(24px, 4vw, 56px);
+  bottom: clamp(18px, 3vh, 40px);
+  z-index: 1;
+  font-size: clamp(120px, 16vw, 220px);
+  font-weight: 300;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.045);
+  text-shadow: 0 0 60px rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* =========================================================
+   NAVBAR DỌC SÁT MÉP TRÁI (QUỐC CHÍ) — LIQUID GLASS
+   ========================================================= */
+.ni-glass-nav {
+  position: fixed;
+  left: 20px;
+  top: 74px;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 234px;
+  padding: 18px 14px 16px;
+  border-radius: 22px;
+  background: linear-gradient(
+    144deg,
+    rgba(255, 255, 255, 0.13) 0%,
+    rgba(255, 255, 255, 0.038) 38%,
+    rgba(8, 10, 9, 0.5) 72%,
+    rgba(255, 255, 255, 0.07) 100%
+  );
+  backdrop-filter: blur(28px) saturate(1.25);
+  -webkit-backdrop-filter: blur(28px) saturate(1.25);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    0 28px 58px rgba(0, 0, 0, 0.68),
+    0 2px 12px rgba(0, 0, 0, 0.44),
+    inset 0 0 0 2px rgba(0, 0, 0, 0.3),
+    inset 0 0 0 3px rgba(255, 255, 255, 0.065);
+  overflow: hidden;
+}
+
+.ni-glass-nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background:
+    radial-gradient(circle 48px at 82% 0%, rgba(255, 255, 255, 0.96), transparent 72%),
+    radial-gradient(circle 42px at 14% 100%, rgba(255, 255, 255, 0.84), transparent 72%),
+    radial-gradient(circle 34px at 0% 42%, rgba(255, 255, 255, 0.7), transparent 72%),
+    radial-gradient(circle 30px at 100% 76%, rgba(255, 255, 255, 0.76), transparent 72%),
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.42) 0%,
+      rgba(255, 255, 255, 0.08) 44%,
+      rgba(255, 255, 255, 0.05) 66%,
+      rgba(255, 255, 255, 0.28) 100%
+    );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.ni-glass-nav::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    132deg,
+    rgba(255, 255, 255, 0.07) 0%,
+    rgba(255, 255, 255, 0.015) 36%,
+    transparent 54%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ni-nav-head {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 8px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ni-nav-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  color: rgba(235, 240, 234, 0.62);
+}
+
+.ni-nav-star {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.78);
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
+}
+
+.ni-nav-count {
+  font-family: 'Saira Extra Condensed', 'Be Vietnam Pro', sans-serif;
+  font-size: 13.5px;
+  letter-spacing: 0.14em;
+  color: rgba(235, 240, 234, 0.44);
+}
+
+.ni-nav-list {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ni-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 13px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(235, 240, 234, 0.54);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.28s ease,
+    border-color 0.28s ease,
+    color 0.28s ease,
+    transform 0.24s ease,
+    box-shadow 0.28s ease;
+}
+
+.ni-nav-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.92);
+  transform: translateX(2px);
+}
+
+.ni-nav-item.is-active {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.17) 0%,
+    rgba(255, 255, 255, 0.05) 62%,
+    rgba(255, 255, 255, 0.09) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  font-weight: 500;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 8px 20px rgba(0, 0, 0, 0.38);
+}
+
+.ni-nav-item.is-active::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2px;
+  height: 18px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.96), transparent);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.65);
+}
+
+.ni-nav-code {
+  font-family: 'Saira Extra Condensed', 'Be Vietnam Pro', sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  opacity: 0.68;
+  min-width: 20px;
+}
+
+.ni-nav-item.is-active .ni-nav-code {
+  opacity: 1;
+}
+
+.ni-nav-label {
+  flex: 1;
+  letter-spacing: 0.06em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ni-nav-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ni-nav-item.is-active .ni-nav-dot {
+  background: #ffffff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
+}
+
+.ni-nav-foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 0;
+}
+
+.ni-foot-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.16), transparent);
+}
+
+.ni-foot-mark {
+  font-size: 8px;
+  letter-spacing: 0.24em;
+  color: rgba(235, 240, 234, 0.34);
+}
+
+/* =========================================================
+   3 CỤM MINI NAVBAR KÍNH KHÓI PHÍA TRÊN (THẲNG HÀNG VỚI CỘT TRÁI)
+   ========================================================= */
+.ni-top-bar {
+  position: fixed;
+  top: 74px;
+  left: 274px;
+  right: 24px;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ni-top-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 6px;
+  border-radius: 15px;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.13) 0%,
+    rgba(255, 255, 255, 0.04) 40%,
+    rgba(8, 10, 9, 0.46) 72%,
+    rgba(255, 255, 255, 0.07) 100%
+  );
+  backdrop-filter: blur(26px) saturate(1.25);
+  -webkit-backdrop-filter: blur(26px) saturate(1.25);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    0 18px 38px rgba(0, 0, 0, 0.54),
+    inset 0 0 0 1.5px rgba(0, 0, 0, 0.26),
+    inset 0 0 0 2.5px rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+/* Viền pha lê lóe sáng riêng cho từng cụm kính */
+.ni-top-pill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.3px;
+  background:
+    radial-gradient(circle 36px at 84% 0%, rgba(255, 255, 255, 0.94), transparent 72%),
+    radial-gradient(circle 28px at 14% 100%, rgba(255, 255, 255, 0.78), transparent 72%),
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.36) 0%,
+      rgba(255, 255, 255, 0.06) 50%,
+      rgba(255, 255, 255, 0.24) 100%
+    );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ni-top-item {
+  position: relative;
+  z-index: 1;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(235, 240, 234, 0.62);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.24s ease,
+    border-color 0.24s ease,
+    color 0.24s ease,
+    box-shadow 0.24s ease;
+}
+
+.ni-top-item:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.ni-top-item.is-active {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.06) 65%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  font-weight: 500;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 5px 14px rgba(0, 0, 0, 0.32);
+}
+
+.ni-top-item.is-active::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.55);
+}
+
+/* =========================================================
+   RESPONSIVE TABLET & MOBILE
+   ========================================================= */
+@media (max-width: 900px) {
+  .ni-page {
+    gap: 10px;
+    padding: 10px 0 28px;
+  }
+
+  .ni-glass-nav {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    padding: 8px;
+    gap: 0;
+    border-radius: 16px;
+  }
+
+  .ni-nav-head,
+  .ni-nav-foot {
+    display: none;
+  }
+
+  .ni-nav-list {
+    display: grid;
+    grid-template-columns: 1.5fr repeat(3, 1fr);
+    gap: 4px;
+  }
+
+  .ni-nav-item {
+    justify-content: center;
+    padding: 9px 8px;
+    font-size: 11.5px;
+    border-radius: 11px;
+  }
+
+  .ni-nav-item:hover {
+    transform: none;
+  }
+
+  .ni-nav-item.is-active::before,
+  .ni-nav-dot {
+    display: none;
+  }
+
+  .ni-nav-label {
+    flex: 0 1 auto;
+  }
+
+  .ni-nav-code {
+    min-width: auto;
+    font-size: 14px;
+  }
+
+  .ni-top-bar {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 8px;
+    padding-bottom: 2px;
+  }
+
+  .ni-top-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ni-top-pill {
+    flex-shrink: 0;
+    padding: 4px 5px;
+    border-radius: 13px;
+  }
+
+  .ni-top-item {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+
+  .ni-ambient-hanzi {
+    font-size: 110px;
+    right: 16px;
+    bottom: 16px;
+  }
 }

@@ -159,14 +159,12 @@ export default function LuyenViet() {
                     >
                       {!isOpen ? (
                         <div
-                          className="lv-strip-cover"
+                          className={`lv-strip-cover ${entry.coverImage ? 'has-custom-cover' : ''}`}
                           style={{
+                            '--slice-pct': `${idx * 25}%`,
                             backgroundImage: entry.coverImage
                               ? `url(${entry.coverImage})`
                               : 'var(--era-image)',
-                            backgroundPosition: entry.coverImage
-                              ? 'center'
-                              : `${idx * 25}% center`,
                           }}
                         >
                           {!entry.coverImage && <div className="lv-strip-tint" />}
@@ -266,17 +264,10 @@ export default function LuyenViet() {
                                   </header>
 
                                   <div className="lv-sheet-scroll">
-                                    {displayContent ? (
+                                    {displayContent && (
                                       <p className="lv-sheet-content">
                                         {renderWritingText(displayContent)}
                                       </p>
-                                    ) : (
-                                      <div className="lv-sheet-empty">
-                                        <span className="lv-empty-code">
-                                          NO.{entry.code} · C.{activeCh.code}
-                                        </span>
-                                        <p>Trang giấy này đang để trống, chờ nét chữ tiếp theo của bạn.</p>
-                                      </div>
                                     )}
                                   </div>
                                 </div>

@@ -1,0 +1,806 @@
+.vq-map-shell {
+  position: fixed;
+  top: 136px;
+  left: 274px;
+  right: 24px;
+  bottom: 24px;
+  z-index: 12;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.85fr);
+  gap: 16px;
+  min-height: 0;
+  animation: vqFadeIn 0.34s ease both;
+}
+
+@keyframes vqFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================================
+   KHUNG BẢN ĐỒ ĐỊA HÌNH 3D (LIQUID GLASS)
+   ========================================================= */
+.vq-viewport,
+.vq-dossier {
+  position: relative;
+  border-radius: 22px;
+  background: linear-gradient(
+    144deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.03) 38%,
+    rgba(7, 10, 9, 0.56) 72%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  backdrop-filter: blur(26px) saturate(1.2);
+  -webkit-backdrop-filter: blur(26px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    0 24px 54px rgba(0, 0, 0, 0.62),
+    inset 0 0 0 1.5px rgba(0, 0, 0, 0.28),
+    inset 0 0 0 2.5px rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  min-height: 0;
+}
+
+.vq-viewport::before,
+.vq-dossier::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.3px;
+  background:
+    radial-gradient(circle 48px at 86% 0%, rgba(255, 255, 255, 0.9), transparent 72%),
+    radial-gradient(circle 36px at 12% 100%, rgba(255, 255, 255, 0.72), transparent 72%),
+    linear-gradient(140deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.05) 48%, rgba(255, 255, 255, 0.22));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.vq-viewport {
+  display: flex;
+  flex-direction: column;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.vq-viewport:active {
+  cursor: grabbing;
+}
+
+.vq-viewport-badge {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.vq-badge-hanzi {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  color: #f3e4e4;
+}
+
+.vq-viewport-badge strong {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: rgba(246, 250, 246, 0.92);
+}
+
+.vq-viewport-badge span {
+  display: block;
+  font-size: 10px;
+  color: rgba(220, 232, 224, 0.54);
+  margin-top: 2px;
+}
+
+/* Thanh chọn mùa nổi góc trên trái bản đồ 3D */
+.vq-season-bar {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(8, 12, 11, 0.68);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.vq-sbtn {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(230, 238, 234, 0.64);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.vq-sbtn:hover {
+  color: #ffffff;
+}
+
+.vq-sbtn.is-active {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.vq-province.has-weather polygon {
+  filter: brightness(1.16);
+}
+
+/* Sân khấu 3D Perspective */
+.vq-perspective {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  perspective: 1450px;
+  padding: 20px 12px 42px;
+}
+
+.vq-board-3d {
+  position: relative;
+  height: 100%;
+  max-height: 560px;
+  aspect-ratio: 560 / 790;
+  transform-style: preserve-3d;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vq-slab-shadow {
+  position: absolute;
+  inset: 10% 18%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72) 0%, transparent 72%);
+  transform: translateZ(-28px);
+  filter: blur(24px);
+  pointer-events: none;
+}
+
+.vq-svg-map {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform: translateZ(16px);
+  overflow: visible;
+}
+
+.vq-province {
+  cursor: pointer;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+}
+
+.vq-province polygon {
+  transition: fill 0.24s ease, stroke 0.24s ease, filter 0.24s ease;
+}
+
+.vq-province:hover {
+  transform: translateY(-3px);
+}
+
+.vq-province:hover polygon {
+  filter: brightness(1.3);
+}
+
+.vq-province.is-selected {
+  transform: translateY(-7px);
+}
+
+.vq-province.is-selected polygon {
+  filter: brightness(1.42);
+}
+
+/* Tuyến dịch trạm phát sáng nối Thượng Kinh đến tỉnh đang chọn */
+.vq-route-arc {
+  stroke: #f3d499;
+  stroke-width: 1.8;
+  stroke-dasharray: 5 5;
+  stroke-linecap: round;
+  opacity: 0.88;
+  filter: drop-shadow(0 0 6px rgba(243, 212, 153, 0.75));
+  animation: vqRouteFlow 1.4s linear infinite;
+}
+
+@keyframes vqRouteFlow {
+  from { stroke-dashoffset: 20; }
+  to { stroke-dashoffset: 0; }
+}
+
+.vq-seas text {
+  fill: rgba(154, 198, 218, 0.45);
+  font-size: 11px;
+  font-style: italic;
+  letter-spacing: 0.1em;
+}
+
+.vq-neighbor-pin {
+  cursor: pointer;
+}
+
+.vq-neighbor-pin text {
+  fill: rgba(226, 232, 224, 0.64);
+  font-size: 11.5px;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  transition: fill 0.2s ease;
+}
+
+.vq-neighbor-pin:hover text,
+.vq-neighbor-pin.is-selected text {
+  fill: #ffffff;
+  font-weight: 600;
+}
+
+.vq-islands text {
+  fill: rgba(212, 228, 234, 0.72);
+  font-size: 9.5px;
+}
+
+.vq-mtn-lbl {
+  fill: rgba(228, 204, 152, 0.85);
+  font-size: 8.5px;
+  letter-spacing: 0.02em;
+}
+
+.vq-lm-lbl {
+  fill: rgba(138, 224, 190, 0.88);
+  font-size: 8.5px;
+}
+
+.vq-prov-label {
+  fill: rgba(244, 248, 244, 0.92);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  paint-order: stroke;
+  stroke: rgba(6, 10, 10, 0.85);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.vq-prov-label.is-capital {
+  fill: #ffd8d8;
+  font-size: 12.5px;
+}
+
+.vq-prov-label.is-selected {
+  fill: #ffffff;
+  font-size: 13px;
+}
+
+/* Thanh chú giải & điều khiển góc dưới bản đồ */
+.vq-controls {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.vq-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(8, 12, 11, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 10px;
+  color: rgba(230, 238, 234, 0.75);
+}
+
+.vq-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.leg-dot.cap {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f5b8b8;
+  display: inline-block;
+}
+
+.leg-tri {
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 7px solid #d8be86;
+  display: inline-block;
+}
+
+.leg-dia {
+  width: 6px;
+  height: 6px;
+  background: #7cd8b4;
+  transform: rotate(45deg);
+  display: inline-block;
+}
+
+.leg-line {
+  width: 12px;
+  height: 2px;
+  background: #67c9f0;
+  display: inline-block;
+}
+
+.vq-ctrl-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.vq-ctrl-btns button {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(12, 16, 15, 0.72);
+  color: rgba(240, 246, 242, 0.86);
+  font-size: 10.5px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.vq-ctrl-btns button:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.36);
+}
+
+/* =========================================================
+   BÊN PHẢI: HỒ SƠ CHI TIẾT ĐỊA DƯ (LIQUID GLASS)
+   ========================================================= */
+.vq-dossier {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px 16px;
+  gap: 14px;
+  color: #edf2ec;
+}
+
+.vq-dossier-tabs {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 13px;
+  background: rgba(0, 0, 0, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.vq-dtab {
+  padding: 7px 6px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(230, 238, 232, 0.62);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.vq-dtab:hover {
+  color: #ffffff;
+}
+
+.vq-dtab.is-active {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+.vq-dossier-scroll {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 6px 8px 14px 2px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 12px,
+    #000 calc(100% - 16px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 12px,
+    #000 calc(100% - 16px),
+    transparent 100%
+  );
+}
+
+.vq-dossier-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.vq-dossier-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+.vq-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vq-head {
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.vq-kicker {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: var(--prov-accent, rgba(188, 214, 200, 0.78));
+}
+
+.vq-head h2 {
+  margin: 6px 0 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+}
+
+.vq-lead {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.65;
+  color: rgba(226, 234, 228, 0.74);
+}
+
+.vq-stat-chips {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.vq-stat-chips span {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 10.5px;
+  color: rgba(242, 248, 244, 0.9);
+}
+
+.vq-block {
+  padding: 10px 12px 10px 14px;
+  border-radius: 0 10px 10px 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
+  border-left: 2px solid var(--prov-accent, rgba(210, 228, 218, 0.45));
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.vq-block h3 {
+  margin: 0 0 2px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--prov-accent, rgba(196, 220, 206, 0.78));
+  opacity: 0.9;
+}
+
+.vq-block p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.66;
+  color: rgba(236, 242, 238, 0.86);
+}
+
+.vq-pre {
+  white-space: pre-line;
+}
+
+/* Bảng 4 mùa gọn tích hợp ngay trong hồ sơ bản đồ */
+.vq-mini-seasons {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.vq-ms-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: rgba(236, 242, 238, 0.84);
+  transition: opacity 0.22s ease, background 0.22s ease;
+}
+
+.vq-ms-row span:first-child {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--prov-accent, #a8c6b8);
+  padding-top: 2px;
+}
+
+.vq-ms-row.is-active {
+  background: rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.vq-ms-row.is-dimmed,
+.vq-ms-phenom.is-dimmed {
+  opacity: 0.36;
+}
+
+.vq-ms-phenom {
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: opacity 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+}
+
+.vq-ms-phenom.is-match {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(242, 207, 141, 0.45);
+}
+
+.vq-ms-phenom strong {
+  font-size: 11.5px;
+  color: #ffffff;
+}
+
+.vq-phenom-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vq-phenom-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 9.5px;
+  color: var(--prov-accent, #d8e4dc);
+  white-space: nowrap;
+}
+
+.vq-season-note {
+  font-style: italic;
+  opacity: 0.78;
+}
+
+.vq-subhead {
+  margin-top: 6px;
+}
+
+.vq-totals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.vq-total-box {
+  padding: 12px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+}
+
+.vq-total-box strong {
+  font-family: 'Saira Extra Condensed', 'Be Vietnam Pro', sans-serif;
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.vq-total-box span {
+  font-size: 10px;
+  color: rgba(220, 232, 224, 0.68);
+}
+
+.vq-neighbor-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vq-ncard {
+  width: 100%;
+  text-align: left;
+  padding: 11px 13px;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.035);
+  color: #edf2ec;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.vq-ncard:hover,
+.vq-ncard.is-active {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.vq-ncard-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vq-ncard-top strong {
+  font-size: 12.5px;
+  color: #ffffff;
+}
+
+.vq-ncard-top span {
+  font-size: 10px;
+  color: rgba(196, 220, 206, 0.72);
+}
+
+.vq-ncard p {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: rgba(230, 238, 232, 0.78);
+}
+
+.vq-ncard-rel {
+  color: rgba(176, 214, 230, 0.88) !important;
+}
+
+/* Bộ tính đường đi */
+.vq-calc {
+  padding: 13px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vq-calc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(206, 222, 212, 0.7);
+}
+
+.vq-calc-field select {
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(10, 14, 13, 0.85);
+  color: #f4f8f4;
+  font-size: 12px;
+  outline: none;
+}
+
+.vq-calc-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: rgba(232, 240, 234, 0.8);
+  cursor: pointer;
+}
+
+.vq-calc-result {
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.vq-calc-result strong {
+  font-family: 'Saira Extra Condensed', 'Be Vietnam Pro', sans-serif;
+  font-size: 30px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.vq-calc-result span {
+  font-size: 11px;
+  color: rgba(226, 236, 230, 0.8);
+  text-align: right;
+}
+
+/* =========================================================
+   RESPONSIVE TABLET & MOBILE
+   ========================================================= */
+@media (max-width: 900px) {
+  .vq-map-shell {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 6px;
+  }
+
+  .vq-viewport {
+    height: 460px;
+  }
+
+  .vq-dossier {
+    max-height: 540px;
+  }
+}

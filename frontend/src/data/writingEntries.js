@@ -18,7 +18,7 @@ const createEntry = (num, accent, overrides = {}) => ({
   coverImage: '',
   accent,
   content: '',
-  chapters: [createChapter(1), createChapter(2), createChapter(3)],
+  chapters: Array.from({ length: 8 }, (_, i) => createChapter(i + 1)),
   ...overrides,
 });
 

@@ -379,7 +379,7 @@
   background-color: #f5f4ef;
   background-size: auto 100%;
   background-repeat: no-repeat;
-  background-position: center;
+  background-position: var(--slice-pct, 50%) center;
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -388,6 +388,11 @@
   padding: 22px 8px;
   overflow: hidden;
   transition: filter 0.35s ease, background-size 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lv-strip-cover.has-custom-cover {
+  background-size: cover;
+  background-position: center;
 }
 
 .lv-strip-cover:hover {
@@ -774,10 +779,6 @@
     padding-right: 0;
   }
 
-  .lv-tabs-track.is-all-closed .lv-folder.is-collapsed {
-    flex: 1 1 0;
-  }
-
   .lv-spine {
     width: 100%;
     height: auto;
@@ -802,12 +803,6 @@
     font-size: 13px;
   }
 
-  .lv-tabs-track {
-    flex: 1;
-    min-height: 0;
-    flex-direction: column;
-  }
-
   .lv-folder {
     flex-direction: column-reverse;
   }
@@ -816,13 +811,46 @@
     flex: 0 0 42px;
   }
 
+  .lv-tabs-track.is-all-closed .lv-folder.is-collapsed {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+
   .lv-folder.is-open {
     flex: 1 1 auto;
     min-height: 0;
   }
 
-  .lv-folder.is-collapsed .lv-folder-body {
+  /* Khi đã mở 1 bản thảo: ẩn bìa của 4 bản thảo còn lại chỉ chừa thanh chỉ mục gọn */
+  .lv-tabs-track:not(.is-all-closed) .lv-folder.is-collapsed .lv-folder-body {
     display: none;
+  }
+
+  /* Khi chưa mở bản thảo nào trên mobile: 5 dải ngang ghép liền mạch 1 bức tranh từ trên xuống dưới */
+  .lv-strip-cover {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    background-size: 100% auto;
+    background-position: center var(--slice-pct, 50%);
+  }
+
+  .lv-strip-cover.has-custom-cover {
+    background-size: cover;
+    background-position: center;
+  }
+
+  .lv-strip-cover:hover {
+    background-size: 100% auto;
+  }
+
+  .lv-strip-title {
+    writing-mode: horizontal-tb;
+    transform: none;
+    max-height: none;
+    font-size: 12px;
+    letter-spacing: 0.16em;
   }
 
   .lv-divider-rail {
@@ -832,6 +860,10 @@
     align-items: center;
     padding: 0 16px;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  }
+
+  .lv-tabs-track.is-all-closed .lv-divider-rail {
+    height: 24px;
   }
 
   .lv-tab-ear {
