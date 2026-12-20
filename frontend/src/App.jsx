@@ -27,7 +27,9 @@ export default function App() {
           <Route path="/relationship" element={<Relationship />} />
           <Route path="/luyen-viet" element={<LuyenViet />} />
           <Route path="/lab" element={<Lab />} />
-          <Route path="/national-information" element={<NationalInfo />} />
+          {import.meta.env.DEV && (
+            <Route path="/national-information" element={<NationalInfo />} />
+          )}
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

@@ -36,13 +36,18 @@ const APPS_TOP = [
   },
 ];
 
-const APPS_BOTTOM = [
-  {
-    name: 'NATIONAL INFORMATION',
-    icon: '/icon-national.jpg',
-    to: '/national-information',
-  },
-];
+// Chỉ hiển thị icon National Information khi chạy local, ẩn hoàn toàn trên Vercel (production)
+const SHOW_NATIONAL_INFO = import.meta.env.DEV;
+
+const APPS_BOTTOM = SHOW_NATIONAL_INFO
+  ? [
+      {
+        name: 'NATIONAL INFORMATION',
+        icon: '/icon-national.jpg',
+        to: '/national-information',
+      },
+    ]
+  : [];
 
 const renderAppTile = (app) => (
   <Link key={app.name} to={app.to} className="ipad-app-tile">
@@ -80,9 +85,11 @@ export default function Dashboard() {
           <div className="photo-vignette" />
         </figure>
 
-        <section className="ipad-apps" aria-label="Ứng dụng hàng dưới">
-          {APPS_BOTTOM.map(renderAppTile)}
-        </section>
+        {APPS_BOTTOM.length > 0 && (
+          <section className="ipad-apps" aria-label="Ứng dụng hàng dưới">
+            {APPS_BOTTOM.map(renderAppTile)}
+          </section>
+        )}
       </div>
     </div>
   );
